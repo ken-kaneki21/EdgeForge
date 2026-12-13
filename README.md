@@ -1,35 +1,48 @@
-# EdgeForge — research preview
+# EdgeForge
 
-Experimental local inference inspection and evidence tooling, not v0.1 or a production release. The exported Python modules cover Windows hardware inspection, CPU/GPU telemetry, resource safety checks, Ollama loopback transport, streaming and worker supervision, offline SQLite evidence staging and read-only GGUF v3 directory inspection. The Phase 0 llama.cpp experiment runner is not included; this package does not implement automatic placement tuning.
+Research tooling for understanding and improving local LLM inference on consumer hardware.
 
-## Historical Phase 0 results
+![Median decode throughput by GPU placement, with Q1–Q3 whiskers](docs/assets/placement.png)
 
-Hardware: Ryzen 5 5600H (6 cores/12 threads), 16 GiB dual-channel DDR4-3200, GTX 1650 4 GiB, Windows 11, external USB HDD for model/runtime. Runtime: llama.cpp b13171 (88405c1af), CUDA 12.4, Clang 22.1.8. Model: Huihui Qwen3.5-9B abliterated (modified) Q4_K_M checkpoint; upstream model family [Qwen3.5-9B](https://huggingface.co/Qwen/Qwen3.5-9B). Weights and runtime binaries are not included; this project's MIT licence does not license third-party weights or runtimes.
+On a Ryzen 5 5600H, GTX 1650 (4 GiB) and 16 GiB DDR4-3200 laptop, moving from 11 to 14 GPU layers raised median decode throughput from 8.345 to 9.157 tokens/s (+9.73%) using a modified Huihui Qwen3.5-9B Q4_K_M model and llama.cpp b13171. That was 9.28% faster than automatic placement (8.380 tokens/s), with no additional hardware expenditure. This is a historical, hardware-specific result, not a quality certification or a universal speedup.
 
-| Requested GPU layers | Actual layers / 33 | Median decode tok/s | IQR tok/s |
-|---|---:|---:|---:|
-| 11 | 11 | 8.345 | 0.182 |
-| 12 | 12 | 8.581 | 0.006 |
-| 13 | 13 | 8.941 | 0.029 |
-| 14 | 14 | 9.157 | 0.023 |
-| auto | 11 | 8.380 | 0.131 |
+## Why it works
 
-14 layers gave +9.73% versus 11 and +9.28% versus automatic placement, with no additional hardware expenditure. Performance-qualified on this workload only, not quality-certified. Five distinct short prompts per configuration, 64 generated tokens, first request excluded, six threads, context 2048, batch 256, microbatch 128, temperature 0, seed 42, prompt cache disabled, RAM cache disabled. Fixed configuration order, uncontrolled OS cache (preceding model hash read), no controlled load-speed claim. The locked intended batch size was 512; actual 256 is a protocol deviation. One of five 14-layer completions differed from the corresponding 11-layer text. Sustained-performance hypothesis H07 remains unresolved; H09 JSON-shape proxy rejected for automatic quality routing. No universal speedup, numerical equivalence or quality certification. Historical private regression: 258/258, not the portable suite count.
+Autoregressive decoding often runs into memory bandwidth limits because weights must be read for each token. In this experiment about 367.5 MiB of model weights were shifted from CPU to GPU placement (as indicated by model buffer sizes); a simple bandwidth model using assumed CPU/GPU bandwidths of 38.4/96 GB/s predicts roughly +5.7%, versus the measured +9.7%. The gap is an open question: active weights, embeddings, effective bandwidth and other overheads were not isolated; the experiment does not establish a measured bandwidth bottleneck.
 
-See `examples/phase0_aggregate.json`, `examples/baseline_receipt.json`, `docs/CLAIMS.md` and `docs/ARCHITECTURE.md`. The aggregate receipt is a sanitised derivative; private raw logs and original archives are not redistributed. Independent full experimental reproduction is not supplied by this preview.
+## Quickstart
 
-## Offline quickstart (Windows, Python 3.10)
-
-From the repository root, using an already-installed Python 3.10:
+Windows, Python 3.10, one NVIDIA GPU with `nvidia-smi`, AC power and an independently acquired local llama-server executable and GGUF model. No package dependencies or downloads are required for the tests. From the repository root:
 
 ```powershell
 py -3.10 -m venv --without-pip .venv
 .\.venv\Scripts\python.exe -B -m unittest discover -s tests -v
-.\.venv\Scripts\python.exe -B -m edgeforge --help
-.\.venv\Scripts\python.exe -B -m edgeforge inspect --help
-.\.venv\Scripts\python.exe -B -m edgeforge.bench.ingest --source examples/synthetic --output local-output
+.\.venv\Scripts\python.exe -B -m edgeforge inspect
+.\.venv\Scripts\python.exe -B -m edgeforge bench placement --help
 ```
 
-Use `python -m edgeforge.gguf --help` for the read-only parser; supply an explicit existing local GGUF path to inspect it. Ingestion requires explicit source and output paths, which must not overlap. No dependency installation or model acquisition is needed for tests or synthetic staging. Real hardware inspection uses Windows facilities and optional NVIDIA tooling; local inference adapters require an independently configured loopback runtime. Unit tests use mocks, fixtures and local loopback test servers, not model inference. Do not infer live hardware or model validation from the unit suite.
+To **explicitly run inference**, substitute your own existing local paths and use a new evidence directory:
 
-Historical comparison reproduction specification: match the hardware, model and runtime identities in the receipt, actual settings above and the five prompts in the receipt, exclude first request, collect authoritative decode counts/durations and median/inclusive IQR. Preserve actual placement and safety telemetry; stop on safety violations. The original harness is private, so this is a protocol description, not a turnkey benchmark. No new runs are requested by this preview.
+```powershell
+.\.venv\Scripts\python.exe -B -m edgeforge bench placement --server .\runtime\llama-server.exe --model .\models\model.gguf --layers 11,12,13,14,auto --out local-output/placement
+```
+
+The benchmark inventories the GGUF, records model and executable SHA256, starts its own authenticated loopback server for each placement, excludes the first request, and saves timings, resource samples, raw outputs and placement logs for review. Optional repeatable `--expect-sha model=SHA256` and `--expect-sha server=SHA256` enforce known hashes; runtime dependencies are not individually pinned by this portable runner. Defaults preserve the historical workload (five distinct prompts, 64 tokens, six threads, context 2048, batch 256, microbatch 128, seed 42, temperature 0, prompt and RAM caches disabled), safety limits (8 GiB RAM/2800 MiB VRAM preflight, stop below 2 GiB RAM or 256 MiB VRAM or at 85 °C GPU), and require AC power. The runner records reported layer counts when identifiable, but actual placement still needs review in the logs. It is not an auto-tuner. Outputs may contain local paths or model text: keep them private. The benchmark has mock coverage, not fresh live-hardware validation.
+
+To reproduce the chart only, use an existing development environment with matplotlib installed: `python scripts/plot_placement.py`. Matplotlib is optional and listed in `requirements-dev.txt`; it is not required for the package or CI.
+
+## Limitations
+
+- Five short, distinct prompts per configuration on one machine; fixed order and uncontrolled OS cache. No controlled model-load comparison or sustained performance claim.
+- One of five responses at 14 layers differed from the corresponding 11-layer response; faster does not mean equally correct.
+- Hardware, model and runtime versions matter. The historical model is a modified checkpoint of [Qwen3.5-9B](https://huggingface.co/Qwen/Qwen3.5-9B); weights and runtime binaries are not distributed or covered by this project's MIT licence.
+- Research preview, not a production release. The GGUF parser supports a limited set of encodings. The portable runner changes some operational controls and is not a byte-identical copy of the historical harness.
+
+## Roadmap
+
+- Reasoning budgets and quality-aware inference policies.
+- Small versus large models at equal time budgets.
+- Weaker-hardware emulation with explicitly measured limitations.
+- An automatic placement tuner with resource and quality gates.
+
+See [claims and evidence](docs/CLAIMS.md), [research log](docs/RESEARCH_LOG.md), and [architecture](docs/ARCHITECTURE.md).
