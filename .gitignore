@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+*.gguf
+*.sqlite*
+*.parquet
+*.duckdb
+local-output/
+runs/
+artifacts/

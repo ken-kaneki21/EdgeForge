@@ -1,0 +1,73 @@
+{
+  "classification": "sanitised historical derivative; original artifacts private",
+  "baseline_archive_sha256": "c299ff3f6921a18a6a1b0d3a4f58180dad72b4dca0efcdb8c4804ecee0873dfe",
+  "closeout_archive_sha256": "a2c6e210bc6399c6d202f0ccdc368a27aa929e70318a61fd25990525c883e014",
+  "hardware": {
+    "cpu": "Ryzen 5 5600H 6C/12T",
+    "ram": "16 GiB dual-channel DDR4-3200",
+    "gpu": "GTX 1650 4 GiB",
+    "os": "Windows 11",
+    "model_storage": "external USB HDD"
+  },
+  "runtime": {
+    "release": "b13171",
+    "upstream_revision": "88405c1af",
+    "cuda": "12.4",
+    "clang": "22.1.8"
+  },
+  "model": {
+    "name": "Huihui Qwen3.5-9B abliterated Q4_K_M",
+    "sha256": "ea1858ef4dc4b648b8dbb44612962a0333e945060dd0545ac0f28d7c4416e4b3",
+    "upstream": "https://huggingface.co/Qwen/Qwen3.5-9B",
+    "weights_included": false
+  },
+  "protocol": {
+    "configs": [
+      "11",
+      "12",
+      "13",
+      "14",
+      "auto"
+    ],
+    "resident_prompts": [
+      "The capital of France is",
+      "A short description of the solar system is",
+      "The purpose of a database index is",
+      "A practical way to organise a bookshelf is",
+      "The water cycle begins when"
+    ],
+    "n_predict": 64,
+    "ignore_eos": true,
+    "temperature": 0,
+    "seed": 42,
+    "cache_prompt": false,
+    "repetitions": 5,
+    "first_request_excluded": true,
+    "safety": {
+      "preflight_ram_mib": 8192,
+      "preflight_vram_mib": 2800,
+      "stop_ram_mib": 2048,
+      "stop_vram_mib": 256,
+      "stop_gpu_c": 85
+    },
+    "stage_budget_s": 3600,
+    "startup_limit_s": 300,
+    "request_limit_s": 120,
+    "cache_state": "uncontrolled OS cache; model hash read precedes runs",
+    "quality_claim": "none; raw completion workload"
+  },
+  "threads": 6,
+  "context": 2048,
+  "batch": 256,
+  "ubatch": 128,
+  "cache_ram": 0,
+  "order": "fixed",
+  "locked_batch": 512,
+  "quality_certified": false,
+  "historical_private_tests_passed": 258,
+  "H07": "unresolved, sampler gate missed",
+  "H09": "JSON-shape proxy rejected; 40 wrong fast holdout answers passed",
+  "hardware_spend": "owner-reported zero additional expenditure",
+  "gain_vs_11_pct": 9.727239270010068,
+  "gain_vs_auto_pct": 9.27676603473666
+}

@@ -1,0 +1,1 @@
+{"schema_version": "1.0.0", "source": "windows_cpu", "sequence": 0, "monotonic_ns": 123, "collected_at_utc": "2026-01-01T00:00:00Z", "status": "ok", "data": {"available_ram_mib": 4096, "cpu_temperature_c": null}, "reason": null}

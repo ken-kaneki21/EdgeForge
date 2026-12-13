@@ -1,0 +1,52 @@
+[
+  {
+    "configuration": "11",
+    "actual_gpu_layers": 11,
+    "median_decode_tps": 8.345367883686237,
+    "iqr": 0.1815889867592908,
+    "min_free_ram_mib": 4506.9453125,
+    "min_free_vram_mib": 973.0,
+    "max_gpu_c": 61.5,
+    "identical_responses_vs_11": 5
+  },
+  {
+    "configuration": "12",
+    "actual_gpu_layers": 12,
+    "median_decode_tps": 8.581321024903948,
+    "iqr": 0.006282005025205706,
+    "min_free_ram_mib": 4917.46484375,
+    "min_free_vram_mib": 837.0,
+    "max_gpu_c": 64.4,
+    "identical_responses_vs_11": 5
+  },
+  {
+    "configuration": "13",
+    "actual_gpu_layers": 13,
+    "median_decode_tps": 8.941123975921979,
+    "iqr": 0.028946354890328152,
+    "min_free_ram_mib": 4967.71875,
+    "min_free_vram_mib": 711.0,
+    "max_gpu_c": 65.1,
+    "identical_responses_vs_11": 5
+  },
+  {
+    "configuration": "14",
+    "actual_gpu_layers": 14,
+    "median_decode_tps": 9.157141785694973,
+    "iqr": 0.02309100823697996,
+    "min_free_ram_mib": 5485.40234375,
+    "min_free_vram_mib": 591.0,
+    "max_gpu_c": 65.2,
+    "identical_responses_vs_11": 4
+  },
+  {
+    "configuration": "auto",
+    "actual_gpu_layers": 11,
+    "median_decode_tps": 8.37977011763335,
+    "iqr": 0.13066966602129781,
+    "min_free_ram_mib": 5477.9296875,
+    "min_free_vram_mib": 973.0,
+    "max_gpu_c": 65.2,
+    "identical_responses_vs_11": 5
+  }
+]
