@@ -34,7 +34,19 @@ def main(argv=None):
         help="Save the hardware profile to a JSON file",
     )
 
+    from edgeforge.bench import placement
+    bench = subparsers.add_parser("bench", help="Opt-in local benchmarks")
+    benchmarks = bench.add_subparsers(dest="benchmark", required=True)
+    placement.configure(benchmarks.add_parser("placement", help="Compare llama.cpp GPU placement"))
+
     args = parser.parse_args(argv)
+    if args.command == "bench":
+        try:
+            return placement.main(args)
+        except (OSError, ValueError, RuntimeError) as exc:
+            print(f"Placement error: {exc}", file=sys.stderr)
+            return 1
+
 
     if args.command == "inspect":
         profile = inspect_hardware()

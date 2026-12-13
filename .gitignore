@@ -10,3 +10,7 @@ __pycache__/
 local-output/
 runs/
 artifacts/
+
+# Keep benchmark evidence private, regardless of chosen layer counts.
+ngl_*/
+*.log
