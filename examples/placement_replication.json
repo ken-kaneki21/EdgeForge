@@ -1,7 +1,7 @@
 {
   "status": "BLOCKED",
-  "exit_code": null,
-  "active_s": 3.0469999999913853,
+  "exit_code": 0,
+  "active_s": 359.2969999999914,
   "public_source": "d280962c1666e2d93643985eea45497da80b8391",
   "order": [
     "14",
@@ -10,6 +10,107 @@
     "11",
     "13"
   ],
-  "configs": [],
+  "configs": [
+    {
+      "configuration": "14",
+      "valid": true,
+      "actual_gpu_layers": 14,
+      "decode_tps": {
+        "median": 9.195180849503352,
+        "q1": 9.104943579699617,
+        "q3": 9.278515861622864,
+        "iqr": 0.17357228192324747,
+        "min": 9.047780033818592,
+        "max": 9.382497620866674
+      },
+      "observed_resources": {
+        "min_ram_mib": 4203.25390625,
+        "min_vram_mib": 629.0,
+        "max_gpu_c": 63.1
+      },
+      "identical_responses_vs_11": 4,
+      "resident_count": 5
+    },
+    {
+      "configuration": "auto",
+      "valid": false,
+      "actual_gpu_layers": null,
+      "decode_tps": {
+        "median": 8.340071581642945,
+        "q1": 8.313673036171869,
+        "q3": 8.368127476069148,
+        "iqr": 0.05445443989727927,
+        "min": 8.303254902281234,
+        "max": 8.397277042964202
+      },
+      "observed_resources": {
+        "min_ram_mib": 4172.13671875,
+        "min_vram_mib": 1011.0,
+        "max_gpu_c": 65.5
+      },
+      "identical_responses_vs_11": 5,
+      "resident_count": 5
+    },
+    {
+      "configuration": "12",
+      "valid": true,
+      "actual_gpu_layers": 12,
+      "decode_tps": {
+        "median": 8.605412339942745,
+        "q1": 8.556365875094171,
+        "q3": 8.61059918289514,
+        "iqr": 0.05423330780096869,
+        "min": 8.516694614042326,
+        "max": 8.61288408165397
+      },
+      "observed_resources": {
+        "min_ram_mib": 4191.04296875,
+        "min_vram_mib": 875.0,
+        "max_gpu_c": 66.2
+      },
+      "identical_responses_vs_11": 5,
+      "resident_count": 5
+    },
+    {
+      "configuration": "11",
+      "valid": true,
+      "actual_gpu_layers": 11,
+      "decode_tps": {
+        "median": 8.307357457284029,
+        "q1": 8.22916365964754,
+        "q3": 8.320515776886557,
+        "iqr": 0.09135211723901726,
+        "min": 8.222752539003256,
+        "max": 8.471332004006538
+      },
+      "observed_resources": {
+        "min_ram_mib": 4201.11328125,
+        "min_vram_mib": 1011.0,
+        "max_gpu_c": 67.1
+      },
+      "identical_responses_vs_11": 5,
+      "resident_count": 5
+    },
+    {
+      "configuration": "13",
+      "valid": true,
+      "actual_gpu_layers": 13,
+      "decode_tps": {
+        "median": 8.904144342115881,
+        "q1": 8.784144702470561,
+        "q3": 8.907427649418917,
+        "iqr": 0.12328294694835584,
+        "min": 8.78253563513834,
+        "max": 9.072470897529465
+      },
+      "observed_resources": {
+        "min_ram_mib": 4158.44140625,
+        "min_vram_mib": 749.0,
+        "max_gpu_c": 66.4
+      },
+      "identical_responses_vs_11": 5,
+      "resident_count": 5
+    }
+  ],
   "limitation": "Live validation of exact B3 public benchmark; fixed order, uncontrolled OS cache, five distinct resident prompts; incomplete results are descriptive."
 }

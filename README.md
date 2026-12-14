@@ -2,26 +2,43 @@
 
 Research tooling for understanding and improving local LLM inference on consumer hardware.
 
-![Median decode throughput by GPU placement, with Q1–Q3 whiskers](docs/assets/placement.png)
+![Median decode throughput by GPU placement, with Q1–Q3 whiskers](docs/assets/placement.svg)
 
 On a Ryzen 5 5600H, GTX 1650 (4 GiB) and 16 GiB DDR4-3200 laptop, moving from 11 to 14 GPU layers raised median decode throughput from 8.345 to 9.157 tokens/s (+9.73%) using a modified Huihui Qwen3.5-9B Q4_K_M model and llama.cpp b13171. That was 9.28% faster than automatic placement (8.380 tokens/s), with no additional hardware expenditure. This is a historical, hardware-specific result, not a quality certification or a universal speedup.
 
-## Batch C results
+## Batch C — protocol v1.3
 
-C-001 v1.2: thinking off, matched GSM8K and ARC-Challenge tasks; correct answers per **resident request hour** is primary. Startup is reported separately.
+GSM8K and ARC-Challenge use the same 512-token generation cap, original prompts, strict final-line scoring and frozen items. A/C interleaved; B is a cross-session composite control (100 earlier GSM8K items plus new ARC items). Historical B-ARC at 128 is preserved separately. No final holdout was scored.
 
-| Config | Attempted / 200 | Accuracy (attempted) | Correct / resident hour | Correct / end-to-end hour | Startup (s) |
-|---|---:|---:|---:|---:|---:|
-| 9B / 14 (blocked/partial) | 0 / 200 | — | — | 0.00 | 0.00 |
-| 9B / 11 | 200 / 200 | 55.5% | 75.59 | 72.97 | 132.26 |
-| 4B / safe (blocked/partial) | 0 / 200 | — | — | — | 0.00 |
+| Config | Dataset | Attempted / scheduled | Correct | Accuracy | Correct / resident hour | Cap-hit rate | Median TPS |
+|---|---|---:|---:|---:|---:|---:|---:|
+| A | gsm8k | 100/100 | 88 | 88.0% | 97.37 | 6.0% | 9.37 |
+| A | arc | 100/100 | 92 | 92.0% | 135.60 | 3.0% | 9.46 |
+| A | combined | 200/200 | 180 | 90.0% | 113.77 | 4.5% | 9.41 |
+| B | gsm8k | 100/100 | 89 | 89.0% | 87.81 | 5.0% | 8.48 |
+| B | arc | 60/100 | 54 | 90.0% | 120.23 | 3.3% | 8.56 |
+| B | combined | 160/200 | 143 | 89.4% | 97.76 | 4.4% | 8.50 |
+| C | gsm8k | 100/100 | 74 | 74.0% | 503.29 | 0.0% | 42.05 |
+| C | arc | 100/100 | 88 | 88.0% | 1085.87 | 0.0% | 42.01 |
+| C | combined | 200/200 | 162 | 81.0% | 710.29 | 0.0% | 42.03 |
 
-Primary comparison **BLOCKED**: required complete valid A/C workloads were not established. Partial observations are descriptive only.
+| Primary comparison | Status | C/A rate ratio | Rate ratio 95% CI | C−A accuracy difference | Paired 95% CI |
+|---|---|---:|---|---:|---|
+| combined | PASS | 6.2435 | [5.5737, 7.1159] | -9.0% | [-0.1550, -0.0300] |
+| gsm8k | PASS | 5.1685 | [4.3364, 6.1793] | -14.0% | [-0.2500, -0.0300] |
+| arc | PASS | 8.0080 | [7.0980, 8.9132] | -4.0% | [-0.1000, 0.0200] |
 
-Public placement-tool replication: BLOCKED or incomplete. Historical +9.73% is not a newly reproduced result.
-Embedding-excluded dense weight-read arithmetic predicts +6.57% historical gain at assumed 38.4/96 GB/s. The remaining gap is unresolved; tensor layer assignment is not measured memory traffic.
+Combined is the principal comparison. Incomplete workloads are descriptive, not confirmatory. Per-dataset intervals are not adjusted for multiple comparisons. All intervals are conditional on this single host and workload.
 
-No universal quality certification or H14 conclusion. See [Phase 0 report](docs/PHASE0_REPORT.md) and [claims](docs/CLAIMS.md).
+Historical B-ARC at 128: 22/100 strict correct (22.0%), 78 generation cap hits, 76 format failures. This is constrained-policy accuracy, not intrinsic model capability. It was not rescored.
+
+H11 retained capability observation: 5/5 reasoning-budget exhaustion traces and nonempty post-reasoning outputs; only 2/5 complete `FINAL:` lines. No accuracy claim.
+
+Zero observations are unavailable for efficiency, not a measured rate of zero. B mixed-session end-to-end efficiency is unavailable because the retained GSM8K observations shared startup overhead with historical ARC-128. All historical and new active expenditure remains charged to the original budgets.
+
+See `examples/batch_c_aggregate.json` for coverage, resource measurements, cumulative budgets, Wilson intervals and paired bootstrap results. H09 remains a separate historical noncoding workload; coding excluded. No H14 or universal quality certification.
+
+![Batch C accuracy, efficiency and decode throughput](docs/assets/batch_c.svg)
 
 ## Why it works
 
@@ -56,7 +73,7 @@ Keep outputs private; verify reported placement and optional `--expect-sha model
 | Prompt / RAM cache | disabled |
 | Safety | 8 GiB RAM, 2800 MiB VRAM preflight; stop below 2 GiB RAM or 256 MiB VRAM, or at 85 C; AC required |
 
-To reproduce the chart only, use an existing development environment with matplotlib installed: `python scripts/plot_placement.py`. Matplotlib is optional and listed in `requirements-dev.txt`; it is not required for the package or CI.
+To reproduce the SVG charts from committed aggregate JSON, run `python scripts/plot_placement.py` and `python scripts/plot_batch_c.py`. Both use only the Python standard library; no development dependency or downloads are required.
 
 ## Limitations
 

@@ -25,5 +25,15 @@
 | 4B safe placement | BLOCKED | `examples/batch_c_aggregate.json` | short DEV smoke and headroom, not guaranteed sustained or fastest fit |
 | Batch C primary C/A resident efficiency | BLOCKED | `examples/batch_c_aggregate.json` | complete paired workloads required; rate and accuracy distinct; bootstrap conditional on one host |
 | Historical H09 A/C secondary | BLOCKED | `examples/batch_c_aggregate.json` | historical, separate scores; coding blocked; 30 min each |
-| H11 capability gate | PASS | `examples/batch_c_aggregate.json` | flags alone do not prove enforcement; no accuracy score or hypothesis test |
+| H11 capability gate | PASS | `examples/batch_c_aggregate.json` | flags alone do not prove enforcement; 5/5 nonempty post-reasoning outputs, 2/5 complete FINAL lines; no accuracy score or hypothesis test |
 | H14 and final holdout | NOT_TESTED | `docs/RESEARCH_LOG.md` | no joint-optimization or fidelity conclusion |
+
+## Batch C — protocol v1.3
+
+| Claim | Status | Evidence | Limitation |
+|---|---|---|---|
+| C/A resident efficiency (combined) | PASS | `examples/batch_c_aggregate.json` | complete matched scope required; one host; per-dataset intervals not multiplicity-adjusted |
+| C/A resident efficiency (gsm8k) | PASS | `examples/batch_c_aggregate.json` | complete matched scope required; one host; per-dataset intervals not multiplicity-adjusted |
+| C/A resident efficiency (arc) | PASS | `examples/batch_c_aggregate.json` | complete matched scope required; one host; per-dataset intervals not multiplicity-adjusted |
+| ARC cap correction | OWNER_APPROVED | `examples/batch_c_v12_aggregate.json`, `examples/batch_c_aggregate.json` | no retrospective rescoring; B earlier-session composite |
+| SVG charts | PASS | `edgeforge/visualization/svg.py`, `tests/test_svg_charts.py` | deterministic aggregate rendering; no inference |

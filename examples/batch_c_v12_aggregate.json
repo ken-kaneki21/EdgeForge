@@ -1,0 +1,734 @@
+{
+  "status": "BLOCKED",
+  "primary": {
+    "status": "BLOCKED",
+    "reason": "required A/C workload incomplete or invalid"
+  },
+  "equal_time": {
+    "status": "DESCRIPTIVE",
+    "cutoff_resident_s": 5286.105000000127,
+    "configs": {
+      "A": {
+        "correct": 0,
+        "attempted": 0,
+        "complete_workload": false,
+        "covered_cutoff": false,
+        "startup_s": 0.0
+      },
+      "B": {
+        "correct": 111,
+        "attempted": 200,
+        "complete_workload": true,
+        "covered_cutoff": true,
+        "startup_s": 132.26499999995576
+      },
+      "C": {
+        "correct": 0,
+        "attempted": 0,
+        "complete_workload": false,
+        "covered_cutoff": false,
+        "startup_s": 0.0
+      }
+    }
+  },
+  "configs": {
+    "A": {
+      "complete": false,
+      "combined": {
+        "scheduled": 200,
+        "attempted": 0,
+        "completed": 0,
+        "correct": 0,
+        "accuracy": null,
+        "wilson95": null,
+        "resident_s": 0,
+        "correct_per_resident_hour": null,
+        "format_failures": 0,
+        "timeouts": 0,
+        "cap_hits": 0,
+        "cap_hit_rate": null,
+        "context_truncated": 0,
+        "any_truncation_rate": null,
+        "decode_tps": null,
+        "coverage": 0.0
+      },
+      "datasets": {
+        "gsm8k": {
+          "scheduled": 100,
+          "attempted": 0,
+          "completed": 0,
+          "correct": 0,
+          "accuracy": null,
+          "wilson95": null,
+          "resident_s": 0,
+          "correct_per_resident_hour": null,
+          "format_failures": 0,
+          "timeouts": 0,
+          "cap_hits": 0,
+          "cap_hit_rate": null,
+          "context_truncated": 0,
+          "any_truncation_rate": null,
+          "decode_tps": null,
+          "coverage": 0.0
+        },
+        "arc": {
+          "scheduled": 100,
+          "attempted": 0,
+          "completed": 0,
+          "correct": 0,
+          "accuracy": null,
+          "wilson95": null,
+          "resident_s": 0,
+          "correct_per_resident_hour": null,
+          "format_failures": 0,
+          "timeouts": 0,
+          "cap_hits": 0,
+          "cap_hit_rate": null,
+          "context_truncated": 0,
+          "any_truncation_rate": null,
+          "decode_tps": null,
+          "coverage": 0.0
+        }
+      },
+      "startup_s": 0.0,
+      "ready_s": 0.0,
+      "active_s": 2.3280000000086147,
+      "cooldown_s": 0.0,
+      "layers": 14,
+      "correct_per_end_to_end_hour": null,
+      "resources": {
+        "min_ram_free_mib": 6275.0,
+        "min_vram_free_mib": 2949.0,
+        "peak_ram_used_mib": 9435.00390625,
+        "peak_vram_used_mib": 987.0,
+        "max_gpu_c": 52.8,
+        "max_pages_input_per_second": 0.0,
+        "max_pages_output_per_second": 0.0,
+        "cpu_temperature_c": null,
+        "scope": "system/device-wide periodic samples"
+      },
+      "resident_rate_ci95": null,
+      "status": "BLOCKED",
+      "active_time_incomplete": false,
+      "blocks": [
+        {
+          "block": 1,
+          "status": "BLOCKED",
+          "valid_attempts": 0,
+          "startup_s": null,
+          "ready_s": null,
+          "cleanup_s": 0.046999999991385266,
+          "diagnostics_s": 0.0,
+          "resources": {
+            "sample_pairs": 1,
+            "min_ram_free_mib": 6275.0,
+            "peak_ram_used_mib": 9435.00390625,
+            "min_vram_free_mib": 2949.0,
+            "peak_vram_used_mib": 987.0,
+            "max_gpu_c": 52.8,
+            "max_pages_input_per_second": 0.0,
+            "max_pages_output_per_second": 0.0,
+            "cpu_temperature_c": null,
+            "ram_scope": "system-wide",
+            "gpu_scope": "device-wide"
+          },
+          "cooldown_s": 0.0
+        }
+      ]
+    },
+    "B": {
+      "complete": true,
+      "combined": {
+        "scheduled": 200,
+        "attempted": 200,
+        "completed": 200,
+        "correct": 111,
+        "accuracy": 0.555,
+        "wilson95": [
+          0.4857330241280342,
+          0.6221939899704665
+        ],
+        "resident_s": 5286.105000000127,
+        "correct_per_resident_hour": 75.59441214277628,
+        "format_failures": 85,
+        "timeouts": 0,
+        "cap_hits": 83,
+        "cap_hit_rate": 0.415,
+        "context_truncated": 0,
+        "any_truncation_rate": 0.415,
+        "decode_tps": {
+          "n": 200,
+          "median": 8.649523274564617,
+          "q1": 8.480969459882678,
+          "q3": 8.721415808785645,
+          "iqr": 0.24044634890296734,
+          "min": 8.282085344342786,
+          "max": 9.045887659653266,
+          "descriptive_under_five": false
+        },
+        "coverage": 1.0
+      },
+      "datasets": {
+        "gsm8k": {
+          "scheduled": 100,
+          "attempted": 100,
+          "completed": 100,
+          "correct": 89,
+          "accuracy": 0.89,
+          "wilson95": [
+            0.8136870349691969,
+            0.9374580364293543
+          ],
+          "resident_s": 3648.9460000000836,
+          "correct_per_resident_hour": 87.80617745507679,
+          "format_failures": 9,
+          "timeouts": 0,
+          "cap_hits": 5,
+          "cap_hit_rate": 0.05,
+          "context_truncated": 0,
+          "any_truncation_rate": 0.05,
+          "decode_tps": {
+            "n": 100,
+            "median": 8.481761082915838,
+            "q1": 8.424704361668985,
+            "q3": 8.55591507139117,
+            "iqr": 0.1312107097221844,
+            "min": 8.282085344342786,
+            "max": 8.754501301934415,
+            "descriptive_under_five": false
+          },
+          "coverage": 1.0
+        },
+        "arc": {
+          "scheduled": 100,
+          "attempted": 100,
+          "completed": 100,
+          "correct": 22,
+          "accuracy": 0.22,
+          "wilson95": [
+            0.150012823846054,
+            0.31070353514985793
+          ],
+          "resident_s": 1637.1590000000433,
+          "correct_per_resident_hour": 48.37648634005488,
+          "format_failures": 76,
+          "timeouts": 0,
+          "cap_hits": 78,
+          "cap_hit_rate": 0.78,
+          "context_truncated": 0,
+          "any_truncation_rate": 0.78,
+          "decode_tps": {
+            "n": 100,
+            "median": 8.716838494873123,
+            "q1": 8.68450491637949,
+            "q3": 8.753082779974097,
+            "iqr": 0.06857786359460682,
+            "min": 8.341799457686783,
+            "max": 9.045887659653266,
+            "descriptive_under_five": false
+          },
+          "coverage": 1.0
+        }
+      },
+      "startup_s": 132.26499999995576,
+      "ready_s": 59.59299999999348,
+      "active_s": 5475.968999999983,
+      "cooldown_s": 3007.8760000000184,
+      "layers": 11,
+      "correct_per_end_to_end_hour": 72.97338608016248,
+      "resources": {
+        "min_ram_free_mib": 2986.0,
+        "min_vram_free_mib": 948.0,
+        "peak_ram_used_mib": 12724.00390625,
+        "peak_vram_used_mib": 2988.0,
+        "max_gpu_c": 71.0,
+        "max_pages_input_per_second": 36223.758669283234,
+        "max_pages_output_per_second": 1688.68305064932,
+        "cpu_temperature_c": null,
+        "scope": "system/device-wide periodic samples"
+      },
+      "resident_rate_ci95": [
+        68.85569992487956,
+        83.58801264053152
+      ],
+      "status": "PASS",
+      "active_time_incomplete": false,
+      "blocks": [
+        {
+          "block": 1,
+          "status": "PASS",
+          "valid_attempts": 20,
+          "startup_s": 39.20299999997951,
+          "ready_s": 31.921999999991385,
+          "cleanup_s": 0.11000000001513399,
+          "diagnostics_s": 0.6250000000873115,
+          "resources": {
+            "sample_pairs": 1173,
+            "min_ram_free_mib": 2986.0,
+            "peak_ram_used_mib": 12724.00390625,
+            "min_vram_free_mib": 948.0,
+            "peak_vram_used_mib": 2988.0,
+            "max_gpu_c": 70.6,
+            "max_pages_input_per_second": 36223.758669283234,
+            "max_pages_output_per_second": 1688.68305064932,
+            "cpu_temperature_c": null,
+            "ram_scope": "system-wide",
+            "gpu_scope": "device-wide"
+          },
+          "cooldown_s": 300.65600000001723
+        },
+        {
+          "block": 2,
+          "status": "PASS",
+          "valid_attempts": 20,
+          "startup_s": 10.73399999999674,
+          "ready_s": 3.4530000000086147,
+          "cleanup_s": 0.0779999999795109,
+          "diagnostics_s": 0.6559999999008141,
+          "resources": {
+            "sample_pairs": 909,
+            "min_ram_free_mib": 4254.0,
+            "peak_ram_used_mib": 11456.00390625,
+            "min_vram_free_mib": 1067.0,
+            "peak_vram_used_mib": 2869.0,
+            "max_gpu_c": 69.5,
+            "max_pages_input_per_second": 16256.68799325619,
+            "max_pages_output_per_second": 0.0,
+            "cpu_temperature_c": null,
+            "ram_scope": "system-wide",
+            "gpu_scope": "device-wide"
+          },
+          "cooldown_s": 300.61000000001513
+        },
+        {
+          "block": 3,
+          "status": "PASS",
+          "valid_attempts": 20,
+          "startup_s": 10.187000000005355,
+          "ready_s": 2.9060000000172295,
+          "cleanup_s": 0.10999999998603016,
+          "diagnostics_s": 0.4999999998835847,
+          "resources": {
+            "sample_pairs": 1073,
+            "min_ram_free_mib": 4277.0,
+            "peak_ram_used_mib": 11433.00390625,
+            "min_vram_free_mib": 1067.0,
+            "peak_vram_used_mib": 2869.0,
+            "max_gpu_c": 70.1,
+            "max_pages_input_per_second": 2342.1433524492786,
+            "max_pages_output_per_second": 229.42963890236527,
+            "cpu_temperature_c": null,
+            "ram_scope": "system-wide",
+            "gpu_scope": "device-wide"
+          },
+          "cooldown_s": 300.875
+        },
+        {
+          "block": 4,
+          "status": "PASS",
+          "valid_attempts": 20,
+          "startup_s": 10.14100000000326,
+          "ready_s": 2.9059999999881256,
+          "cleanup_s": 0.11000000001513399,
+          "diagnostics_s": 0.5940000000409782,
+          "resources": {
+            "sample_pairs": 1025,
+            "min_ram_free_mib": 4267.0,
+            "peak_ram_used_mib": 11443.00390625,
+            "min_vram_free_mib": 1069.0,
+            "peak_vram_used_mib": 2867.0,
+            "max_gpu_c": 69.8,
+            "max_pages_input_per_second": 99.80668137547046,
+            "max_pages_output_per_second": 564.5442325882411,
+            "cpu_temperature_c": null,
+            "ram_scope": "system-wide",
+            "gpu_scope": "device-wide"
+          },
+          "cooldown_s": 300.625
+        },
+        {
+          "block": 5,
+          "status": "PASS",
+          "valid_attempts": 20,
+          "startup_s": 10.171999999991385,
+          "ready_s": 2.8910000000032596,
+          "cleanup_s": 0.125,
+          "diagnostics_s": 0.6069999999017455,
+          "resources": {
+            "sample_pairs": 1068,
+            "min_ram_free_mib": 4326.0,
+            "peak_ram_used_mib": 11384.00390625,
+            "min_vram_free_mib": 1069.0,
+            "peak_vram_used_mib": 2867.0,
+            "max_gpu_c": 70.7,
+            "max_pages_input_per_second": 3023.634025789,
+            "max_pages_output_per_second": 344.40703440885824,
+            "cpu_temperature_c": null,
+            "ram_scope": "system-wide",
+            "gpu_scope": "device-wide"
+          },
+          "cooldown_s": 300.9070000000065
+        },
+        {
+          "block": 6,
+          "status": "PASS",
+          "valid_attempts": 20,
+          "startup_s": 10.062999999994645,
+          "ready_s": 2.8439999999827705,
+          "cleanup_s": 0.11000000001513399,
+          "diagnostics_s": 0.5620000000344589,
+          "resources": {
+            "sample_pairs": 1167,
+            "min_ram_free_mib": 4337.0,
+            "peak_ram_used_mib": 11373.00390625,
+            "min_vram_free_mib": 1069.0,
+            "peak_vram_used_mib": 2867.0,
+            "max_gpu_c": 69.8,
+            "max_pages_input_per_second": 578.0130968630772,
+            "max_pages_output_per_second": 542.4772663134581,
+            "cpu_temperature_c": null,
+            "ram_scope": "system-wide",
+            "gpu_scope": "device-wide"
+          },
+          "cooldown_s": 300.9059999999881
+        },
+        {
+          "block": 7,
+          "status": "PASS",
+          "valid_attempts": 20,
+          "startup_s": 10.71799999999348,
+          "ready_s": 3.4679999999934807,
+          "cleanup_s": 0.125,
+          "diagnostics_s": 0.5009999999310821,
+          "resources": {
+            "sample_pairs": 1216,
+            "min_ram_free_mib": 4401.0,
+            "peak_ram_used_mib": 11309.00390625,
+            "min_vram_free_mib": 1069.0,
+            "peak_vram_used_mib": 2867.0,
+            "max_gpu_c": 70.0,
+            "max_pages_input_per_second": 47.35363706021913,
+            "max_pages_output_per_second": 0.0,
+            "cpu_temperature_c": null,
+            "ram_scope": "system-wide",
+            "gpu_scope": "device-wide"
+          },
+          "cooldown_s": 300.59399999998277
+        },
+        {
+          "block": 8,
+          "status": "PASS",
+          "valid_attempts": 20,
+          "startup_s": 10.187999999994645,
+          "ready_s": 2.8280000000086147,
+          "cleanup_s": 0.11000000001513399,
+          "diagnostics_s": 0.6090000001131557,
+          "resources": {
+            "sample_pairs": 1055,
+            "min_ram_free_mib": 3793.0,
+            "peak_ram_used_mib": 11917.00390625,
+            "min_vram_free_mib": 1069.0,
+            "peak_vram_used_mib": 2867.0,
+            "max_gpu_c": 69.8,
+            "max_pages_input_per_second": 10728.678203620511,
+            "max_pages_output_per_second": 1423.8229557558118,
+            "cpu_temperature_c": null,
+            "ram_scope": "system-wide",
+            "gpu_scope": "device-wide"
+          },
+          "cooldown_s": 300.81200000000536
+        },
+        {
+          "block": 9,
+          "status": "PASS",
+          "valid_attempts": 20,
+          "startup_s": 10.125,
+          "ready_s": 2.9059999999881256,
+          "cleanup_s": 0.09299999999348074,
+          "diagnostics_s": 0.5130000000644941,
+          "resources": {
+            "sample_pairs": 828,
+            "min_ram_free_mib": 4191.0,
+            "peak_ram_used_mib": 11519.00390625,
+            "min_vram_free_mib": 1069.0,
+            "peak_vram_used_mib": 2867.0,
+            "max_gpu_c": 71.0,
+            "max_pages_input_per_second": 1316.5944130542402,
+            "max_pages_output_per_second": 0.0,
+            "cpu_temperature_c": null,
+            "ram_scope": "system-wide",
+            "gpu_scope": "device-wide"
+          },
+          "cooldown_s": 300.9059999999881
+        },
+        {
+          "block": 10,
+          "status": "PASS",
+          "valid_attempts": 20,
+          "startup_s": 10.73399999999674,
+          "ready_s": 3.4690000000118744,
+          "cleanup_s": 0.1090000000258442,
+          "diagnostics_s": 0.6579999999376014,
+          "resources": {
+            "sample_pairs": 1001,
+            "min_ram_free_mib": 4202.0,
+            "peak_ram_used_mib": 11508.00390625,
+            "min_vram_free_mib": 1069.0,
+            "peak_vram_used_mib": 2867.0,
+            "max_gpu_c": 70.5,
+            "max_pages_input_per_second": 47.63993735348238,
+            "max_pages_output_per_second": 517.9588443294388,
+            "cpu_temperature_c": null,
+            "ram_scope": "system-wide",
+            "gpu_scope": "device-wide"
+          },
+          "cooldown_s": 300.98500000001513
+        }
+      ]
+    },
+    "C": {
+      "complete": false,
+      "combined": {
+        "scheduled": 200,
+        "attempted": 0,
+        "completed": 0,
+        "correct": 0,
+        "accuracy": null,
+        "wilson95": null,
+        "resident_s": 0,
+        "correct_per_resident_hour": null,
+        "format_failures": 0,
+        "timeouts": 0,
+        "cap_hits": 0,
+        "cap_hit_rate": null,
+        "context_truncated": 0,
+        "any_truncation_rate": null,
+        "decode_tps": null,
+        "coverage": 0.0
+      },
+      "datasets": {
+        "gsm8k": {
+          "scheduled": 100,
+          "attempted": 0,
+          "completed": 0,
+          "correct": 0,
+          "accuracy": null,
+          "wilson95": null,
+          "resident_s": 0,
+          "correct_per_resident_hour": null,
+          "format_failures": 0,
+          "timeouts": 0,
+          "cap_hits": 0,
+          "cap_hit_rate": null,
+          "context_truncated": 0,
+          "any_truncation_rate": null,
+          "decode_tps": null,
+          "coverage": 0.0
+        },
+        "arc": {
+          "scheduled": 100,
+          "attempted": 0,
+          "completed": 0,
+          "correct": 0,
+          "accuracy": null,
+          "wilson95": null,
+          "resident_s": 0,
+          "correct_per_resident_hour": null,
+          "format_failures": 0,
+          "timeouts": 0,
+          "cap_hits": 0,
+          "cap_hit_rate": null,
+          "context_truncated": 0,
+          "any_truncation_rate": null,
+          "decode_tps": null,
+          "coverage": 0.0
+        }
+      },
+      "startup_s": 0.0,
+      "ready_s": 0.0,
+      "active_s": 0.0,
+      "cooldown_s": 0.0,
+      "layers": null,
+      "correct_per_end_to_end_hour": null,
+      "resources": null,
+      "resident_rate_ci95": null,
+      "status": "BLOCKED",
+      "active_time_incomplete": false,
+      "blocks": []
+    }
+  },
+  "scope": "Resident request wall-clock primary; active includes startup, diagnostics, preflight, shutdown; cooldown separate. Watchdog-interrupted active time is a lower bound, end-to-end rate omitted. Incomplete metrics descriptive only.",
+  "protocol": "C-001 v1.2",
+  "protocol_sha256": "af00d5bb98211b3dae40aec6d066b3567495220f78605060dd1834ddfabf2535",
+  "split_sha256": "ffa335f2d8878bbac67382f078340206c55ea252a7f7088c1983b34a41d24da8",
+  "source_datasets": {
+    "gsm8k": {
+      "repo": "openai/gsm8k",
+      "revision": "cc7b047b6e5bb11b4f1af84efc572db110a51b3c",
+      "file": "main/test-00000-of-00001.parquet",
+      "bytes": 419088,
+      "sha256": "ee7b8da9e381df27b9e3f7758a159ab2bdaa4dbaa910546cbbc47e0cb44e4f59",
+      "license": "MIT",
+      "population": 1319
+    },
+    "arc": {
+      "repo": "allenai/ai2_arc",
+      "revision": "16644173ab25fa007c815e3204a8b59a4034ba1b",
+      "file": "ARC-Challenge/test-00000-of-00001.parquet",
+      "bytes": 203808,
+      "sha256": "62f03257e737aed263f55c6abf87c7bb0028a44a6bdd2a26eb1279eb42c1d1e9",
+      "license": "CC-BY-SA-4.0",
+      "population": 1172
+    }
+  },
+  "split_counts": {
+    "DEV": 200,
+    "BATCH-C": 200,
+    "FINAL HOLDOUT": 400
+  },
+  "arc_deduplication": {
+    "source_rows": 1172,
+    "eligible_rows": 1168,
+    "duplicate_groups": 2,
+    "excluded_count": 4,
+    "rule": "normalized question casefold/whitespace; exact case-sensitive choice text multiset and correct answer text after whitespace collapse; smallest ID retained; conflicting groups excluded",
+    "audit_sha256": "0b309d574643c609d24ad147989639b27d756762aec14a19e82824f4cb8ba9b7"
+  },
+  "split_seed": 2692026,
+  "model_4b": {
+    "repo": "mradermacher/Huihui-Qwen3.5-4B-abliterated-GGUF",
+    "revision": "7924d5142303ec8acc846af84e663cebd2bfb921",
+    "file": "Huihui-Qwen3.5-4B-abliterated.Q4_K_M.gguf",
+    "bytes": 2707514688,
+    "sha256": "423f10b6ec2d99c3378143d7cd3b80eb4887b3ed92103103ac59173b404f4f7c",
+    "license": "Apache-2.0"
+  },
+  "model_9b": {
+    "sha256": "ea1858ef4dc4b648b8dbb44612962a0333e945060dd0545ac0f28d7c4416e4b3",
+    "bytes": 5627045248,
+    "name": "Huihui-Qwen3.5-9B-abliterated.Q4_K_M.gguf"
+  },
+  "hardware": {
+    "cpu": "Ryzen 5 5600H",
+    "gpu": "GTX 1650 4 GiB",
+    "ram": "16 GiB DDR4-3200",
+    "runtime": "llama.cpp b13171",
+    "cpu_bandwidth_assumed_GB_s": 38.4,
+    "gpu_bandwidth_assumed_GB_s": 96,
+    "cpu_theoretical_GB_s": 51.2
+  },
+  "generation_caps": {
+    "gsm8k": 512,
+    "arc": 128
+  },
+  "fit": {
+    "status": "BLOCKED",
+    "selected_layers": null,
+    "selection": "highest safe placement attempted from full GPU downward; not speed optimum",
+    "attempts": [
+      {
+        "requested_layers": 33,
+        "status": "BLOCKED",
+        "resources": {
+          "sample_pairs": 1,
+          "min_ram_free_mib": 6276.0,
+          "peak_ram_used_mib": 9434.00390625,
+          "min_vram_free_mib": 2949.0,
+          "peak_vram_used_mib": 987.0,
+          "max_gpu_c": 52.7,
+          "max_pages_input_per_second": 0.0,
+          "max_pages_output_per_second": 0.0,
+          "cpu_temperature_c": null,
+          "ram_scope": "system-wide",
+          "gpu_scope": "device-wide"
+        }
+      }
+    ]
+  },
+  "historical_h09": {
+    "status": "BLOCKED",
+    "scope": "Historical benchmark, original noncoding prompts/scorer. Coding remains BLOCKED; no generated source execution. A and C only, 1800 active seconds each. Native llama.cpp template instead of historical Ollama; not a reproduction of the original H09 policy result.",
+    "configs": {
+      "A": {
+        "status": "PASS",
+        "noncoding": {
+          "scheduled": 80,
+          "attempted": 80,
+          "completed": 80,
+          "correct": 62,
+          "accuracy": 0.775,
+          "wilson95": [
+            0.6721321021639265,
+            0.8526679265915337
+          ],
+          "resident_s": 118.7060000000638,
+          "correct_per_resident_hour": 1880.2756389725882,
+          "format_failures": 0,
+          "timeouts": 0,
+          "cap_hits": 0,
+          "cap_hit_rate": 0.0,
+          "context_truncated": 0,
+          "any_truncation_rate": 0.0,
+          "decode_tps": {
+            "n": 80,
+            "median": 11.275980691100893,
+            "q1": 11.180947006240729,
+            "q3": 11.355770531759957,
+            "iqr": 0.17482352551922808,
+            "min": 10.762756557209434,
+            "max": 11.447061157832078,
+            "descriptive_under_five": false
+          },
+          "coverage": 1.0
+        },
+        "historical_total": 100,
+        "coding_blocked": 20,
+        "overall_coverage": 0.8,
+        "active_s": 150.56200000000536,
+        "startup_s": 10.094000000011874,
+        "end_to_end_correct_per_hour": 1482.4457698489132
+      },
+      "C": {
+        "status": "BLOCKED",
+        "noncoding": {
+          "scheduled": 80,
+          "attempted": 0,
+          "completed": 0,
+          "correct": 0,
+          "accuracy": null,
+          "wilson95": null,
+          "resident_s": 0,
+          "correct_per_resident_hour": null,
+          "format_failures": 0,
+          "timeouts": 0,
+          "cap_hits": 0,
+          "cap_hit_rate": null,
+          "context_truncated": 0,
+          "any_truncation_rate": null,
+          "decode_tps": null,
+          "coverage": 0.0
+        },
+        "historical_total": 100,
+        "coding_blocked": 20,
+        "overall_coverage": 0.0,
+        "active_s": 0.0,
+        "startup_s": null,
+        "end_to_end_correct_per_hour": null
+      }
+    }
+  },
+  "h11_capability": {
+    "status": "PASS",
+    "items_completed": 5,
+    "reason": "Reasoning-budget enforcement observed in 5/5; nonempty post-reasoning output 5/5; complete FINAL lines 2/5; no accuracy scoring.",
+    "reasoning_budget": 32,
+    "accuracy_scored": false,
+    "explicit_counter_items": 5,
+    "exhaustion_events": 5,
+    "final_answers": 5,
+    "complete_final_lines": 2,
+    "final_answers_meaning": "nonempty post-reasoning output; complete FINAL lines 2/5"
+  },
+  "source_note": "Public benchmark data may have been seen during pretraining. No raw tasks, references, model output or weights distributed. GSM8K MIT; ARC-Challenge CC BY-SA 4.0; selected GGUF Apache-2.0, upstream attribution retained.",
+  "documentation_correction": "Zero-observation A end-to-end rate unavailable; H11 complete FINAL line count clarified. Original R3-006 archive unchanged; no retrospective scoring."
+}
