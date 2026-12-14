@@ -21,6 +21,12 @@ def finite(x):
         raise ValueError('invalid nonnegative metric')
     return float(x)
 
+def nice_scale(value):
+    """Round the axis ceiling to five equal, readable intervals."""
+    step = value / 5
+    magnitude = 10 ** math.floor(math.log10(step))
+    return 5 * next(k * magnitude for k in (1, 2, 2.5, 5, 10) if k * magnitude >= step)
+
 def panel(title, rows, unit, maximum=None):
     """rows are (label, value or None, low or None, high or None)."""
     if not rows:
@@ -40,7 +46,7 @@ def panel(title, rows, unit, maximum=None):
             if l > v+1e-10 or h < v-1e-10 or l > h:
                 raise ValueError('interval excludes point')
             vals.append(h)
-    scale = finite(maximum) if maximum is not None else max(vals+[1])*1.12
+    scale = finite(maximum) if maximum is not None else nice_scale(max(vals+[1])*1.05)
     if scale <= 0 or any(x > scale+1e-10 for x in vals):
         raise ValueError('axis excludes data')
     return title, rows, unit, scale
@@ -62,10 +68,11 @@ def render(title, panels, note=''):
     y=80; x0=270; span=580
     for name,rows,unit,scale in panels:
         text(28,y,name,18,'#172554','bold');y+=26
-        for tick in range(5):
-            x=x0+span*tick/4
+        divisions = 4 if unit == "%" else 5
+        for tick in range(divisions+1):
+            x=x0+span*tick/divisions
             el('line',{'x1':x,'x2':x,'y1':y,'y2':y+40*len(rows),'stroke':'#e2e8f0'})
-            text(x-9,y+40*len(rows)+20,f'{scale*tick/4:.2f}',11)
+            text(x-9,y+40*len(rows)+20,f'{scale*tick/divisions:g}',11)
         for label,v,lo,hi in rows:
             yy=y+20
             text(28,yy+5,str(label),13)
@@ -88,7 +95,7 @@ def placement(historical, replication):
     rows=[(x['configuration'],x['median_decode_tps'],x['q1_decode_tps'],x['q3_decode_tps']) for x in historical]
     measured={x['configuration']:x for x in replication.get('configs',[]) if x.get('valid') and x.get('decode_tps')}
     rows2=[]
-    for k in ('14','auto','12','11','13'):
+    for k in ('11','12','13','14','auto'):
         x=measured.get(k,{}).get('decode_tps')
         rows2.append((k,x['median'],x['q1'],x['q3']) if x else (('auto (uncertified)' if k=='auto' else k),None,None,None))
     return render('GPU placement — median decode tokens/s',[
@@ -112,3 +119,22 @@ def batch_c(aggregate):
             decode.append((label,q['median'],q['q1'],q['q3']) if q else (label,None,None,None))
         panels.extend([panel(scope+' — strict accuracy (Wilson 95% CI)',acc,'%',100),panel(scope+' — correct / resident hour',rate,''),panel(scope+' — median decode TPS (Q1–Q3)',decode,' t/s')])
     return render('Batch C v1.3 — observed workload metrics',panels,'Partial coverage is descriptive. B is a cross-session composite control. Missing data are unavailable.')
+
+
+def headline(aggregate):
+    """Complete A/C combined results; ratio CI is not a per-arm rate CI."""
+    rate=[]; acc=[]
+    for k,label in [('A','A - 9B / 14 layers'),('C','C - 4B / 33 layers')]:
+        s=aggregate['configs'][k]['combined']
+        n=s['attempted']; correct=s['correct']; ci=wilson(correct,n)
+        if n != 200: raise ValueError('headline requires complete coverage')
+        rate.append((label,s['correct_per_resident_hour'],None,None))
+        acc.append((label,100*correct/n,100*ci[0],100*ci[1]))
+    p=aggregate['primary']; lo,hi=p['rate_ratio_ci95']
+    if p['status']!='PASS' or p['matched_items']!=200: raise ValueError('headline requires matched primary result')
+    delta=p['accuracy_difference']*100; dlow,dhigh=(v*100 for v in p['paired_accuracy_ci95'])
+    note=f'Accuracy difference: {delta:+g} pp; paired 95% CI {dlow:+g} to {dhigh:+g} pp. Not a quality certification.'
+    return render('4B vs 9B: 200 matched tasks on one host',[
+        panel(f'Correct / resident hour: {p["rate_ratio"]:.2f}x (paired 95% CI {lo:.2f}-{hi:.2f}x)',rate,''),
+        panel('Strict accuracy (Wilson 95% CI)',acc,'%',100)],
+        note)

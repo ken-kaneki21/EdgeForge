@@ -15,7 +15,7 @@
 | Chart Q1/Q3 | `examples/phase0_aggregate.json`, `scripts/plot_placement.py` | Inclusive quartiles recovered from the existing five resident responses per configuration; not confidence intervals |
 | Approx. 367 MiB placement shift and +5.7% bandwidth arithmetic | Historical buffer accounting and assumed 38.4/96 GB/s CPU/GPU bandwidth; see `docs/RESEARCH_LOG.md` | Not measured bandwidth, causal proof or model validation; active-byte accounting pending |
 
-## Batch C — protocol v1.2
+## Batch C — protocol v1.2 (superseded by v1.3; historical record)
 
 | Claim | Status | Evidence | Limitation |
 |---|---|---|---|
