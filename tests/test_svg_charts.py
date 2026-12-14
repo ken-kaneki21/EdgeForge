@@ -24,3 +24,9 @@ class SVGTests(unittest.TestCase):
     def test_aggregates(self):
         ET.fromstring(placement([{'configuration':'11','median_decode_tps':8,'q1_decode_tps':7,'q3_decode_tps':9}],{}))
         a=batch_c({'configs':{}});ET.fromstring(a);self.assertIn('Wilson 95% CI',a);self.assertIn('unavailable',a)
+
+    def test_uncertified_auto_not_plotted(self):
+        historical=[{'configuration':'11','median_decode_tps':8,'q1_decode_tps':7,'q3_decode_tps':9}]
+        rep={'configs':[{'configuration':'auto','valid':False,'decode_tps':{'median':99,'q1':98,'q3':100}}]}
+        out=placement(historical,rep)
+        self.assertIn('auto (uncertified)',out);self.assertNotIn('99.00 t/s',out)

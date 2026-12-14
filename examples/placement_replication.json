@@ -112,5 +112,27 @@
       "resident_count": 5
     }
   ],
-  "limitation": "Live validation of exact B3 public benchmark; fixed order, uncontrolled OS cache, five distinct resident prompts; incomplete results are descriptive."
+  "limitation": "Live validation of exact B3 public benchmark; fixed order, uncontrolled OS cache, five distinct resident prompts; incomplete results are descriptive.",
+  "offline_audit": {
+    "manual_status": "VALID_FOUR_CONDITIONS",
+    "manual_14_vs_11_gain_pct": 10.687193813248808,
+    "manual_14_vs_11_identical_responses": 4,
+    "auto_status": "UNCERTIFIED",
+    "auto_last_logged_offload": {
+      "layers": 11,
+      "total_layers": 33,
+      "before_context_initialization": true
+    },
+    "auto_intermediate_offloads": [
+      "offloaded 33/33",
+      "offloaded 0/33",
+      "offloaded 33/33",
+      "offloaded 14/33",
+      "offloaded 12/33",
+      "offloaded 11/33",
+      "offloaded 11/33"
+    ],
+    "auto_runtime_log_sha256": "34e1512980bc576c576011300c1842db4fb0085ef45f1087fd5790345f97df28",
+    "interpretation": "Multiple fit probes precede final context initialization; last logged offload is descriptive only. Original validator did not certify automatic placement; original BLOCKED status retained."
+  }
 }

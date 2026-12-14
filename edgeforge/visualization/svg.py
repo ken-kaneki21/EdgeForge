@@ -90,7 +90,7 @@ def placement(historical, replication):
     rows2=[]
     for k in ('14','auto','12','11','13'):
         x=measured.get(k,{}).get('decode_tps')
-        rows2.append((k,x['median'],x['q1'],x['q3']) if x else (k,None,None,None))
+        rows2.append((k,x['median'],x['q1'],x['q3']) if x else (('auto (uncertified)' if k=='auto' else k),None,None,None))
     return render('GPU placement — median decode tokens/s',[
         panel('Historical Phase 0 (Q1–Q3; +9.73% vs 11)',rows,' t/s'),
         panel('Batch C replication (Q1–Q3; valid observations only)',rows2,' t/s')],

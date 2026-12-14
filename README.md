@@ -38,9 +38,22 @@ Zero observations are unavailable for efficiency, not a measured rate of zero. B
 
 See `examples/batch_c_aggregate.json` for coverage, resource measurements, cumulative budgets, Wilson intervals and paired bootstrap results. H09 remains a separate historical noncoding workload; coding excluded. No H14 or universal quality certification.
 
+
+### R3-008 offline audit corrections
+
+Four manual placement conditions reproduced the historical ordering; 14 vs 11 layers improved median decode throughput by 10.69% (8.307 to 9.195 tokens/s), with 4/5 identical responses. Automatic placement remains uncertified (original overall replication status BLOCKED); its final logged 11/33 offload followed multiple fit probes, but is not a certified count. No output-identity or quality-preservation claim.
+
+B is incomplete: 100 retained GSM8K + 60 new ARC = 160/200; 40 ARC items unattempted. Cumulative active accounting ended at 7200.158 s against the 7200 s ceiling (0.158 s overrun); no budget reset. B remains descriptive, not a full matched control.
+
+4B shows lower strict output-format compliance on H09. H09 is a separate, cross-session, strict-scored workload; coding excluded. Strict outcomes unchanged. The post-hoc wrapped-value diagnostic is separate from confirmatory scoring and does not enter the primary decision. See [the exploratory H09 diagnostic](docs/H09_EXPLORATORY.md).
+
+Workload-aware selection is motivated by GSM8K (C−A accuracy −14 percentage points, paired 95% CI −25 to −3) versus ARC (−4 points, CI −10 to +2). These are conditional, unadjusted per-dataset intervals; ARC is not an equivalence test, and differing intervals do not establish a formal interaction.
+
+Tuner safety input: C's minimum observed free VRAM was 353 MiB versus the 256 MiB stop threshold (97 MiB margin); not a guarantee of future safe placement. No H14 result or final holdout evaluation.
+
 ![Batch C accuracy, efficiency and decode throughput](docs/assets/batch_c.svg)
 
-## Why it works
+## Interpretation and limitations
 
 Autoregressive decoding often runs into memory bandwidth limits because weights must be read for each token. In this experiment about 367.5 MiB of model weights were shifted from CPU to GPU placement (as indicated by model buffer sizes); a simple bandwidth model using assumed CPU/GPU bandwidths of 38.4/96 GB/s predicts roughly +5.7%, versus the measured +9.7%. The gap is an open question: active weights, embeddings, effective bandwidth and other overheads were not isolated; the experiment does not establish a measured bandwidth bottleneck.
 

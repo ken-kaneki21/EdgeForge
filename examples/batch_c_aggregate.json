@@ -1250,6 +1250,74 @@
         "startup_s": 10.405999999988126,
         "end_to_end_correct_per_hour": 627.7948705174008
       }
+    },
+    "interpretation": "4B shows lower strict output-format compliance on H09.",
+    "post_hoc_wrapped_value_diagnostic": {
+      "status": "POST_HOC_EXPLORATORY",
+      "rule": "Original strict-correct classification takes precedence. Otherwise parse entire response as JSON, reject duplicate keys and nonfinite values, require a single-key object whose value equals historical_reference.expected (boolean distinct from numbers). Otherwise wrong under this diagnostic.",
+      "strict_scores_unchanged": true,
+      "primary_decision_affected": false,
+      "claims_table_eligible": false,
+      "counts": {
+        "A": {
+          "total": {
+            "strict_correct": 62,
+            "wrapped_correct": 0,
+            "wrong": 18
+          },
+          "categories": {
+            "arithmetic": {
+              "strict_correct": 16,
+              "wrapped_correct": 0,
+              "wrong": 4
+            },
+            "instruction": {
+              "strict_correct": 16,
+              "wrapped_correct": 0,
+              "wrong": 4
+            },
+            "reasoning": {
+              "strict_correct": 14,
+              "wrapped_correct": 0,
+              "wrong": 6
+            },
+            "retrieval": {
+              "strict_correct": 16,
+              "wrapped_correct": 0,
+              "wrong": 4
+            }
+          }
+        },
+        "C": {
+          "total": {
+            "strict_correct": 14,
+            "wrapped_correct": 36,
+            "wrong": 30
+          },
+          "categories": {
+            "arithmetic": {
+              "strict_correct": 0,
+              "wrapped_correct": 13,
+              "wrong": 7
+            },
+            "instruction": {
+              "strict_correct": 13,
+              "wrapped_correct": 1,
+              "wrong": 6
+            },
+            "reasoning": {
+              "strict_correct": 0,
+              "wrapped_correct": 10,
+              "wrong": 10
+            },
+            "retrieval": {
+              "strict_correct": 1,
+              "wrapped_correct": 12,
+              "wrong": 7
+            }
+          }
+        }
+      }
     }
   },
   "h11_capability": {
@@ -1417,5 +1485,32 @@
     "H11": 149.36000000001513
   },
   "session_limitation": "B-GSM8K imported from v1.2; B-ARC at 512 collected later. A/C interleaved; B after A/C. No original three-way balanced order. Prior B-ARC128 retained as historical finding only.",
-  "measurement_amendment": "Owner approved before A/C scoring: ARC cap 128 to 512 because 78% cap hits and 76% format failures under strict final-line scoring; original ARC128 accuracy 22% measures the constrained policy, not intrinsic capability. No retrospective rescoring."
+  "measurement_amendment": "Owner approved before A/C scoring: ARC cap 128 to 512 because 78% cap hits and 76% format failures under strict final-line scoring; original ARC128 accuracy 22% measures the constrained policy, not intrinsic capability. No retrospective rescoring.",
+  "negative_results": [
+    {
+      "scope": "H09",
+      "type": "strict_output_format_compliance",
+      "finding": "4B shows lower strict output-format compliance on H09.",
+      "limitation": "Strict scoring includes output-contract failures; not an underlying capability finding."
+    }
+  ],
+  "publication_audit": {
+    "primary_unchanged": true,
+    "B_coverage": {
+      "gsm8k": 100,
+      "arc": 60,
+      "combined": 160,
+      "scheduled_combined": 200
+    },
+    "B_budget_ceiling_s": 7200,
+    "B_recorded_cumulative_s": 7200.157999999996,
+    "B_budget_overrun_s": 0.157999999996,
+    "C_min_free_vram_mib": 353,
+    "runtime_stop_free_vram_mib": 256,
+    "C_margin_above_stop_mib": 97,
+    "placement_manual_gain_pct": 10.687193813248808,
+    "placement_auto_status": "UNCERTIFIED",
+    "final_holdout_scored": false,
+    "publication": "NOT_PERFORMED"
+  }
 }
