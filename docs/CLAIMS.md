@@ -14,3 +14,16 @@
 | Portable placement controller | `edgeforge/bench/placement.py`, `tests/test_placement.py` | Mock tests only; no new live benchmark; review actual placement logs |
 | Chart Q1/Q3 | `examples/phase0_aggregate.json`, `scripts/plot_placement.py` | Inclusive quartiles recovered from the existing five resident responses per configuration; not confidence intervals |
 | Approx. 367 MiB placement shift and +5.7% bandwidth arithmetic | Historical buffer accounting and assumed 38.4/96 GB/s CPU/GPU bandwidth; see `docs/RESEARCH_LOG.md` | Not measured bandwidth, causal proof or model validation; active-byte accounting pending |
+
+## Batch C — protocol v1.2
+
+| Claim | Status | Evidence | Limitation |
+|---|---|---|---|
+| Historical +9.73% vs 11 and +9.28% vs auto | VERIFIED_HISTORICAL | `examples/phase0_aggregate.json` | five distinct prompts, fixed order, one host; not quality-certified |
+| Live public placement tool replication | BLOCKED | `examples/placement_replication.json` | exact B3 source, reordered five conditions; classification separately recorded |
+| Per-tensor active-byte accounting | PASS | `examples/tensor_accounting.json` | inferred layer placement, assumed bandwidth, not hardware memory traffic; residual unresolved |
+| 4B safe placement | BLOCKED | `examples/batch_c_aggregate.json` | short DEV smoke and headroom, not guaranteed sustained or fastest fit |
+| Batch C primary C/A resident efficiency | BLOCKED | `examples/batch_c_aggregate.json` | complete paired workloads required; rate and accuracy distinct; bootstrap conditional on one host |
+| Historical H09 A/C secondary | BLOCKED | `examples/batch_c_aggregate.json` | historical, separate scores; coding blocked; 30 min each |
+| H11 capability gate | PASS | `examples/batch_c_aggregate.json` | flags alone do not prove enforcement; no accuracy score or hypothesis test |
+| H14 and final holdout | NOT_TESTED | `docs/RESEARCH_LOG.md` | no joint-optimization or fidelity conclusion |

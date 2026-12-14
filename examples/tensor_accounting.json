@@ -1,0 +1,68 @@
+{
+  "status": "PASS",
+  "historical": {
+    "measured_gain_pct": 9.727239270010068,
+    "assumed_bandwidth_GB_s": {
+      "CPU": 38.4,
+      "GPU": 96
+    },
+    "configs": [
+      {
+        "status": "PASS",
+        "config": 11,
+        "actual_layers": 11,
+        "dense_estimated_bytes": {
+          "GPU": 2157636864,
+          "CPU": 2886310656
+        },
+        "all_payload_bytes_by_inferred_device": {
+          "GPU": 2157636864,
+          "CPU": 3458439936
+        },
+        "model_buffers_mib": {
+          "CPU_Mapped": 3298.23,
+          "CUDA0": 2057.68
+        },
+        "untied_output_head": true,
+        "unresolved_tensor_count": 0,
+        "serial_estimated_s_per_token": 0.097639724,
+        "buffer_minus_classified_payload_mib": {
+          "CPU": 0.00465820312501819,
+          "GPU": -0.002861328125163709
+        }
+      },
+      {
+        "status": "PASS",
+        "config": 14,
+        "actual_layers": 14,
+        "dense_estimated_bytes": {
+          "GPU": 2542992128,
+          "CPU": 2500955392
+        },
+        "all_payload_bytes_by_inferred_device": {
+          "GPU": 2542992128,
+          "CPU": 3073084672
+        },
+        "model_buffers_mib": {
+          "CPU_Mapped": 2930.72,
+          "CUDA0": 2425.19
+        },
+        "untied_output_head": true,
+        "unresolved_tensor_count": 0,
+        "serial_estimated_s_per_token": 0.091618548,
+        "buffer_minus_classified_payload_mib": {
+          "CPU": -0.0019238281252000888,
+          "GPU": 0.0037207031250545697
+        }
+      }
+    ],
+    "predicted_gain_pct": 6.5720054851775345,
+    "residual_s_per_token": {
+      "11": 0.022187228380952384,
+      "14": 0.017585832952380975
+    },
+    "remaining_gain_gap_pp": 3.155233784832534
+  },
+  "replication": null,
+  "limitations": "Layer assignments are evidence for intended buffer placement, not actual per-token device memory traffic. Fallback tensor locations, effective bandwidth, synchronization, recurrent and KV state and kernel costs are not isolated. Input embedding matrix excluded from dense scan; output head and output norm included. Unknown tensor assignments not guessed."
+}

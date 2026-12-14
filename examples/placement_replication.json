@@ -1,0 +1,15 @@
+{
+  "status": "BLOCKED",
+  "exit_code": null,
+  "active_s": 3.0469999999913853,
+  "public_source": "d280962c1666e2d93643985eea45497da80b8391",
+  "order": [
+    "14",
+    "auto",
+    "12",
+    "11",
+    "13"
+  ],
+  "configs": [],
+  "limitation": "Live validation of exact B3 public benchmark; fixed order, uncontrolled OS cache, five distinct resident prompts; incomplete results are descriptive."
+}
