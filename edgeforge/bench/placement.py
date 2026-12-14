@@ -98,7 +98,8 @@ def configure(parser):
     parser.add_argument('--server', type=Path, required=True,
                         help='Existing local llama-server executable, not a URL')
     parser.add_argument('--model', type=Path, required=True, help='Existing local GGUF file')
-    parser.add_argument('--layers', type=layers_arg, default=layers_arg(DEFAULT_LAYERS))
+    parser.add_argument('--layers', type=layers_arg, default=layers_arg(DEFAULT_LAYERS),
+                        help='Comma-separated requested GPU layers or auto, in execution order (default: 11,12,13,14,auto)')
     parser.add_argument('--out', type=Path, required=True,
                         help='New local evidence directory (never overwritten)')
     parser.add_argument('--expect-sha', type=expected_hash, action='append', default=[],

@@ -27,6 +27,7 @@ def main():
     ax.set_title('More GPU layers, faster decoding on one GTX 1650',loc='left',weight='bold')
     for bar,m,h in zip(bars,med,high):
         ax.text(bar.get_x()+bar.get_width()/2,m+h+.12,f'{m:.3f}',ha='center',fontsize=10)
+    ax.text(.98,.96,'+9.7% vs 11 (historical)',transform=ax.transAxes,ha='right',va='top',color='#087f8c',weight='bold')
     ax.spines[['top','right']].set_visible(False)
     ax.grid(axis='y',alpha=.18); ax.set_axisbelow(True)
     fig.text(.5,.035,'Five distinct prompts per configuration · whiskers: Q1–Q3 (inclusive) · historical Phase 0',ha='center',fontsize=9)
