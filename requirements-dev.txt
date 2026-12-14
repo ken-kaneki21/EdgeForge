@@ -1,1 +1,1 @@
-matplotlib==3.10.8
+# No third-party development dependencies. Charts use the Python standard library.
