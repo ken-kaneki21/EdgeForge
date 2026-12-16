@@ -1,0 +1,574 @@
+{
+  "N1": {
+    "by_family": {
+      "development": {
+        "arithmetic": {
+          "n": 10,
+          "recovered": 2
+        },
+        "instruction": {
+          "n": 7,
+          "recovered": 7
+        },
+        "reasoning": {
+          "n": 10,
+          "recovered": 2
+        },
+        "retrieval": {
+          "n": 10,
+          "recovered": 2
+        }
+      },
+      "holdout": {
+        "arithmetic": {
+          "n": 20,
+          "recovered": 0
+        },
+        "instruction": {
+          "n": 2,
+          "recovered": 2
+        },
+        "reasoning": {
+          "n": 20,
+          "recovered": 20
+        },
+        "retrieval": {
+          "n": 20,
+          "recovered": 1
+        }
+      }
+    },
+    "cap_hits": 0,
+    "development": {
+      "F1": {
+        "losses": 0,
+        "n": 37,
+        "recovered": 13,
+        "wilson95": [
+          0.21825607133927127,
+          0.5124097687744916
+        ]
+      },
+      "F2": {
+        "losses": 0,
+        "n": 37,
+        "recovered": 13,
+        "wilson95": [
+          0.21825607133927127,
+          0.5124097687744916
+        ]
+      },
+      "F3": {
+        "losses": 0,
+        "n": 37,
+        "recovered": 14,
+        "wilson95": [
+          0.24063999175798262,
+          0.5389956956078235
+        ]
+      }
+    },
+    "holdout": {
+      "F1": {
+        "holm_p": 7.152557373046875e-07,
+        "losses": 0,
+        "mcnemar_p": 2.384185791015625e-07,
+        "n": 62,
+        "recovered": 23,
+        "wilson95": [
+          0.26157165984141106,
+          0.4954203587653947
+        ]
+      },
+      "F2": {
+        "holm_p": 7.152557373046875e-07,
+        "losses": 0,
+        "mcnemar_p": 2.384185791015625e-07,
+        "n": 62,
+        "recovered": 23,
+        "wilson95": [
+          0.26157165984141106,
+          0.4954203587653947
+        ]
+      },
+      "F3": {
+        "holm_p": 7.152557373046875e-07,
+        "losses": 0,
+        "mcnemar_p": 2.384185791015625e-07,
+        "n": 62,
+        "recovered": 23,
+        "wilson95": [
+          0.26157165984141106,
+          0.4954203587653947
+        ]
+      }
+    },
+    "identical_answer_text_traces": 91,
+    "identical_correctness_traces": 98,
+    "n_traces": 99,
+    "parse_failures": 0,
+    "pooled_F1": {
+      "n": 99,
+      "recovered": 36
+    },
+    "prior_recovery_percent": [
+      10,
+      30
+    ],
+    "truncations": 0,
+    "verdict_H1": "SUPPORTED"
+  },
+  "N10": {
+    "archives_scanned": 3,
+    "coverage_recorded": false,
+    "outcome": "NOT_FOUND",
+    "warning_matches": 0
+  },
+  "N3": {
+    "accuracy": {
+      "A": 0.9,
+      "A_rerun": 0.9
+    },
+    "noise_floor": 0.00625,
+    "per_dataset": {
+      "arc": {
+        "A_vs_A_rerun": {
+          "answer_text_flip": {
+            "ci": [
+              0.0,
+              0.03699349820698566
+            ],
+            "ci_level": 0.95,
+            "ci_method": "Wilson score",
+            "count": 0,
+            "n_blocked": 0,
+            "n_total": 100,
+            "n_used": 100,
+            "rate": 0.0
+          },
+          "baseline_accuracy": 0.92,
+          "baseline_correct_comparison_wrong": 0,
+          "baseline_wrong_comparison_correct": 0,
+          "both_correct": 92,
+          "both_wrong": 8,
+          "comparison_accuracy": 0.92,
+          "correctness_flip": {
+            "ci": [
+              0.0,
+              0.03699349820698566
+            ],
+            "ci_level": 0.95,
+            "ci_method": "Wilson score",
+            "count": 0,
+            "n_blocked": 0,
+            "n_total": 100,
+            "n_used": 100,
+            "rate": 0.0
+          },
+          "descriptive_97_5_difference_interval": [
+            0.0,
+            0.0
+          ],
+          "descriptive_97_5_flip_interval": {
+            "ci": [
+              0.0,
+              0.04783565310423349
+            ],
+            "ci_level": 0.975,
+            "ci_method": "Wilson score",
+            "count": 0,
+            "n_blocked": 0,
+            "n_total": 100,
+            "n_used": 100,
+            "rate": 0.0
+          },
+          "difference_ci": [
+            0.0,
+            0.0
+          ],
+          "difference_ci_status": "PASS",
+          "difference_comparison_minus_baseline": 0.0,
+          "format_counts": {
+            "cap_hit": 3,
+            "json_wrapped": 0,
+            "n_blocked": 0,
+            "n_total": 100,
+            "n_used": 100,
+            "parse_failure": 3,
+            "truncated_answer": 0
+          },
+          "multiplicity_note": "Two dataset comparisons; descriptive Bonferroni 97.5% intervals, not a new acceptance gate.",
+          "n_blocked": 0,
+          "n_total": 100,
+          "n_used": 100,
+          "status": "PASS"
+        },
+        "A_vs_B": {
+          "answer_text_flip": {
+            "ci": [
+              0.4572808102264012,
+              0.6993572144165838
+            ],
+            "ci_level": 0.95,
+            "ci_method": "Wilson score",
+            "count": 35,
+            "n_blocked": 0,
+            "n_total": 60,
+            "n_used": 60,
+            "rate": 0.5833333333333334
+          },
+          "baseline_accuracy": 0.9,
+          "baseline_correct_comparison_wrong": 0,
+          "baseline_wrong_comparison_correct": 0,
+          "both_correct": 54,
+          "both_wrong": 6,
+          "comparison_accuracy": 0.9,
+          "correctness_flip": {
+            "ci": [
+              0.0,
+              0.06017185214208983
+            ],
+            "ci_level": 0.95,
+            "ci_method": "Wilson score",
+            "count": 0,
+            "n_blocked": 0,
+            "n_total": 60,
+            "n_used": 60,
+            "rate": 0.0
+          },
+          "descriptive_97_5_difference_interval": [
+            0.0,
+            0.0
+          ],
+          "descriptive_97_5_flip_interval": {
+            "ci": [
+              0.0,
+              0.07726216444281013
+            ],
+            "ci_level": 0.975,
+            "ci_method": "Wilson score",
+            "count": 0,
+            "n_blocked": 0,
+            "n_total": 60,
+            "n_used": 60,
+            "rate": 0.0
+          },
+          "difference_ci": [
+            0.0,
+            0.0
+          ],
+          "difference_ci_status": "PASS",
+          "difference_comparison_minus_baseline": 0.0,
+          "format_counts": {
+            "cap_hit": 2,
+            "json_wrapped": 0,
+            "n_blocked": 0,
+            "n_total": 60,
+            "n_used": 60,
+            "parse_failure": 0,
+            "truncated_answer": 0
+          },
+          "multiplicity_note": "Two dataset comparisons; descriptive Bonferroni 97.5% intervals, not a new acceptance gate.",
+          "n_blocked": 0,
+          "n_total": 60,
+          "n_used": 60,
+          "status": "PASS"
+        }
+      },
+      "gsm8k": {
+        "A_vs_A_rerun": {
+          "answer_text_flip": {
+            "ci": [
+              0.0,
+              0.03699349820698566
+            ],
+            "ci_level": 0.95,
+            "ci_method": "Wilson score",
+            "count": 0,
+            "n_blocked": 0,
+            "n_total": 100,
+            "n_used": 100,
+            "rate": 0.0
+          },
+          "baseline_accuracy": 0.88,
+          "baseline_correct_comparison_wrong": 0,
+          "baseline_wrong_comparison_correct": 0,
+          "both_correct": 88,
+          "both_wrong": 12,
+          "comparison_accuracy": 0.88,
+          "correctness_flip": {
+            "ci": [
+              0.0,
+              0.03699349820698566
+            ],
+            "ci_level": 0.95,
+            "ci_method": "Wilson score",
+            "count": 0,
+            "n_blocked": 0,
+            "n_total": 100,
+            "n_used": 100,
+            "rate": 0.0
+          },
+          "descriptive_97_5_difference_interval": [
+            0.0,
+            0.0
+          ],
+          "descriptive_97_5_flip_interval": {
+            "ci": [
+              0.0,
+              0.04783565310423349
+            ],
+            "ci_level": 0.975,
+            "ci_method": "Wilson score",
+            "count": 0,
+            "n_blocked": 0,
+            "n_total": 100,
+            "n_used": 100,
+            "rate": 0.0
+          },
+          "difference_ci": [
+            0.0,
+            0.0
+          ],
+          "difference_ci_status": "PASS",
+          "difference_comparison_minus_baseline": 0.0,
+          "format_counts": {
+            "cap_hit": 6,
+            "json_wrapped": 0,
+            "n_blocked": 0,
+            "n_total": 100,
+            "n_used": 100,
+            "parse_failure": 10,
+            "truncated_answer": 0
+          },
+          "multiplicity_note": "Two dataset comparisons; descriptive Bonferroni 97.5% intervals, not a new acceptance gate.",
+          "n_blocked": 0,
+          "n_total": 100,
+          "n_used": 100,
+          "status": "PASS"
+        },
+        "A_vs_B": {
+          "answer_text_flip": {
+            "ci": [
+              0.4038315303659957,
+              0.5961684696340044
+            ],
+            "ci_level": 0.95,
+            "ci_method": "Wilson score",
+            "count": 50,
+            "n_blocked": 0,
+            "n_total": 100,
+            "n_used": 100,
+            "rate": 0.5
+          },
+          "baseline_accuracy": 0.88,
+          "baseline_correct_comparison_wrong": 0,
+          "baseline_wrong_comparison_correct": 1,
+          "both_correct": 88,
+          "both_wrong": 11,
+          "comparison_accuracy": 0.89,
+          "correctness_flip": {
+            "ci": [
+              0.0017674320641406435,
+              0.054486196178705294
+            ],
+            "ci_level": 0.95,
+            "ci_method": "Wilson score",
+            "count": 1,
+            "n_blocked": 0,
+            "n_total": 100,
+            "n_used": 100,
+            "rate": 0.01
+          },
+          "descriptive_97_5_difference_interval": [
+            0.0,
+            0.04
+          ],
+          "descriptive_97_5_flip_interval": {
+            "ci": [
+              0.001455384594088116,
+              0.06542355544806071
+            ],
+            "ci_level": 0.975,
+            "ci_method": "Wilson score",
+            "count": 1,
+            "n_blocked": 0,
+            "n_total": 100,
+            "n_used": 100,
+            "rate": 0.01
+          },
+          "difference_ci": [
+            0.0,
+            0.03
+          ],
+          "difference_ci_status": "PASS",
+          "difference_comparison_minus_baseline": 0.01,
+          "format_counts": {
+            "cap_hit": 5,
+            "json_wrapped": 0,
+            "n_blocked": 0,
+            "n_total": 100,
+            "n_used": 100,
+            "parse_failure": 0,
+            "truncated_answer": 0
+          },
+          "multiplicity_note": "Two dataset comparisons; descriptive Bonferroni 97.5% intervals, not a new acceptance gate.",
+          "n_blocked": 0,
+          "n_total": 100,
+          "n_used": 100,
+          "status": "PASS"
+        }
+      }
+    },
+    "rerun": {
+      "answer_text_flips": 0,
+      "correctness_flip_wilson95": [
+        0.0,
+        0.018845326377266564
+      ],
+      "correctness_flips": 0,
+      "n_used": 200
+    },
+    "vs_B": {
+      "answer_text_flips": 85,
+      "correctness_flip_wilson95": [
+        0.001104131769382205,
+        0.03454898596247916
+      ],
+      "correctness_flips": 1,
+      "n_used": 160
+    }
+  },
+  "P1": {
+    "cpu_median_GB_s": 33.842532662622716,
+    "cpu_range": [
+      28,
+      31
+    ],
+    "cpu_samples_GB_s": [
+      35.468449888389124,
+      34.143757346112004,
+      33.78926855248128,
+      33.842532662622716,
+      33.78800756502528
+    ],
+    "gpu_median_GB_s": 114.4826823002112,
+    "gpu_min": 110,
+    "gpu_samples_GB_s": [
+      115.3722729259008,
+      115.03628325642241,
+      114.4826823002112,
+      114.37401148416001,
+      114.34407982018561
+    ],
+    "verdict": "NOT SUPPORTED"
+  },
+  "P2": {
+    "ci95": [
+      9.900999999999996,
+      12.521500000000003
+    ],
+    "measured_ms": 11.36302380952381,
+    "predicted_ms": 8.02065743456271,
+    "residual_ms": 3.3423663749611006,
+    "sensitivity_64token": {
+      "ci95": [
+        9.746296874999997,
+        12.325851562500002
+      ],
+      "measured_ms": 11.1854765625
+    },
+    "session_idle_gpu_c": {
+      "run_d002": 50.1,
+      "supplement": 47.9
+    },
+    "tokens_per_trial": 64,
+    "valid_pairs": 10,
+    "verdict": "NOT SUPPORTED"
+  },
+  "P3": {
+    "causal_paging_conclusion": "NOT ESTABLISHED",
+    "gain_percent": 11.379086415544059,
+    "lock_trials_pass": 20,
+    "median_tps_11": 8.991026392045942,
+    "median_tps_14": 10.014123054841223,
+    "threshold_percent": 9.7,
+    "verdict": "NOT SUPPORTED"
+  },
+  "R1": {
+    "gain_percent": 9.469845795551791,
+    "outcome": "DESCRIPTIVE",
+    "tokens": 128
+  },
+  "T1_R3": {
+    "cuda0_delta_MiB": 367.5100000000002,
+    "head_on_gpu_at_11": true,
+    "moved_bytes": 385355264,
+    "moved_layers": [
+      19,
+      20,
+      21
+    ]
+  },
+  "batch": "D-001",
+  "batch_F": "BLOCKED (pre-decided rule: N10 warning absent)",
+  "hardware_card": {
+    "cpu": "Ryzen 5 5600H",
+    "gpu": "GTX 1650 laptop 4 GiB (Turing, no tensor cores)",
+    "gpu_memory_type": "UNVERIFIED",
+    "gpu_spec_bandwidth_GB_s": [
+      128,
+      192
+    ],
+    "os": "Windows 11",
+    "ram": "16 GiB DDR4-3200 dual channel",
+    "ram_peak_GB_s": 51.2,
+    "runtime": "llama.cpp b13171",
+    "specification_source": "owner-supplied hardware card; not bandwidth counters",
+    "storage": "USB HDD"
+  },
+  "limitations": [
+    "Effective bandwidth is weight bytes read per token times tokens per second, not a hardware counter. CPU bandwidth came from the 9B fully on the CPU; GPU bandwidth came from the 4B fully on the GPU.",
+    "The bandwidth and latency measurements come from separate sessions, which started 2.2 °C apart at idle.",
+    "\"Locked in RAM\" means memory locking was requested, the runtime confirmed the lock mode in its log and reported no lock warnings in any of the 20 runs. It does not certify that every page stayed resident, and paging was measured only through system-wide counters. The result does not establish what causes the remaining ~3.3 ms; untested candidates include per-layer CPU work in the DeltaNet layers and transfer or synchronisation overhead.",
+    "The 11.36 ms figure uses the runtime's reported decode rate, which this llama.cpp build computes over 63 of the 64 generated tokens; using all 64 tokens gives 11.19 ms (CI 9.75–12.33), with the same outcome.",
+    "Answer forcing used a separate 80-task synthetic workload (H09), not GSM8K or ARC. Every held-out trace in the test had originally been wrong, so no losses were possible and the significance test only shows that recoveries occurred. Recovery was concentrated: 20/20 in one family on the held-out split but 2/10 in the same family on the development split, a difference not yet explained. Recovery exceeded the pre-registered 10–30% prior.",
+    "Answer forcing ran on this one laptop, at 14 GPU layers, which is a different configuration from the one that originally produced the traces."
+  ],
+  "negative_results": {
+    "P1": "NOT SUPPORTED",
+    "P2": "NOT SUPPORTED",
+    "P3": "NOT SUPPORTED"
+  },
+  "outcome_vocabulary": [
+    "SUPPORTED",
+    "NOT SUPPORTED",
+    "INCONCLUSIVE",
+    "BLOCKED"
+  ],
+  "schema": "edgeforge.batch_d.aggregate.v1",
+  "sources": {
+    "N10_source_class": "frozen archived scan; original G3 report does not independently certify the warning claim",
+    "members": {
+      "audited/R1/R1_11/arguments.json": "1eb60293b783423afe125df314126d059adc7487c5a91809ae709741d3dd0a6e",
+      "audited/R1/R1_14/arguments.json": "5f9a52d14d9cbe41b968f9a381fff5320b5156d41633438891ec225901455996",
+      "audited/R1/R1_trials.json": "f3aab21df921002cd93a9557789484369a5d6c38ea9f3d3e04816dbe8f46fd9c",
+      "frozen/n10_archived_log_scan.json": "238f1003f32d7963133a9a1ea7cc0e632af71b140ff0e5c557879b1282c6ddda",
+      "frozen/predictions.json": "dd6598b314456628242aae3aa51017d0fa224e758f7d91e35f6399ff33381e3c",
+      "g3_d002_report.zip/report/predictions_evaluation.json": "69cb32b41e90a3f44b86d28ba5ba0f40088fc3c03a5175dd996b003d68582a77",
+      "g3_d002_report.zip/report/rescore.json": "7d117a4b8c2be50d4d9b75bc5cdb644bae009f6367038f95bfe05e07dca12633",
+      "g3_d002_report.zip/report/statistics.json": "982cf5f1ae17c063f49a61909fdd919732701a2049be0684fa72f70122bed5a9",
+      "g3_d002_report.zip/report/validation.json": "34c21f3cd742c0c7dd261d65588bc0f8161d42ad628e9569340cc0f7fc94fd25",
+      "g3_t3_report_a03.zip/report_a03/baselines.json": "15cfb72ffac3eb7b044e231b62528312bf0fdda5c8e7ffa9501311a80caf575a",
+      "g3_t3_report_a03.zip/report_a03/closeout_receipt.json": "a635b4e5ec81a956ca61383fe9cf1327e987fbac259333ba7026d5f00b133f32",
+      "g3_t3_report_a03.zip/report_a03/predictions_supplement.json": "b0faf9a3bb1ac9f4407fa9dd050182e4f7e19d6537ccb28ce66041cb80d204da",
+      "g3_t3_report_a03.zip/report_a03/r1_descriptive.json": "c0505535e07aeb389096f01b87c9c7f0aa6228bc00404058409b7e278456215d",
+      "g3_t3_report_a03.zip/report_a03/t1_r3_confirmation.json": "93286bceacbebfda4b43e1b92461ea10b3f4f0bd07d47bd8f0f7eeff97f35741",
+      "g3_t3_report_a03.zip/report_a03/t3_trials_audited.json": "b274c4f91082a39d99754ffc13dc9a8d12c4402c5e9b910836f37c7353a7b5e9",
+      "g3_t3_report_a03.zip/report_a03/validation.json": "dd9a5f45478cca0df04b42d95dd783f16291b6d986432e338e26edbc1fc872ba",
+      "owner/BATCH_D_PUBLIC_TEXT.md": "2b214413f93eb9f7c614c6bfc01e1ac18b28c009ff318eb5890b1d374525126c"
+    },
+    "run_d002_report_zip_sha256": "6ebbaa609a5570ec800e5d6337a220ce236a22910a16ef5a9c3a60e5057dded6",
+    "supplement_report_zip_sha256": "1e7cc80353970d0671cb0022530821a6e31a246937b46da2bfffcb4ff379257d"
+  }
+}
