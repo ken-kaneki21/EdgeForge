@@ -41,3 +41,17 @@
 | 4B fit at 33 requested layers | PASS | `examples/batch_c_aggregate.json` | observed minimum free VRAM 353 MiB, stop threshold 256 MiB; not a guaranteed safe margin or speed optimum |
 | H09 strict output-format compliance | NEGATIVE_FORMAT_COMPLIANCE | `examples/batch_c_aggregate.json` | lower strict output-format compliance for 4B; not an underlying capability finding; separate cross-session workload |
 | B comparison coverage | PARTIAL | `examples/batch_c_aggregate.json` | 160/200; ARC 60/100; active ceiling exhausted, recorded 0.158 s overrun; no full matched B comparison |
+
+## Batch D — D-001
+
+| Claim | Status | Evidence | Limitation |
+|---|---|---|---|
+| Rerun noise floor: 0/200 correctness and 0/200 wording changes, 9B@14 | VERIFIED | `examples/batch_d_aggregate.json` | one host, one build; Wilson 95% upper bound 1.9% |
+| Placement noise floor: 1/160 correctness changes, 9B@14 vs 9B@11 (0.625%) | VERIFIED_PARTIAL | `examples/batch_d_aggregate.json` | 160 matched items from a cross-session control; wording changed in 85/160 |
+| Moved bytes 11 → 14: layers 19–21, 385,355,264 B, equal to the GPU buffer change | CONFIRMED | `examples/batch_d_aggregate.json` | runtime buffer report, not memory traffic |
+| P1 effective bandwidth in range (CPU 28–31 GB/s, GPU ≥110 GB/s) | NOT_SUPPORTED | `examples/batch_d_aggregate.json` | payload-throughput estimate, not a counter; CPU range had been fitted to history; GPU memory type not measured |
+| P2 bandwidth model predicts the 11 → 14 saving | NOT_SUPPORTED | `examples/batch_d_aggregate.json` | predicted 8.02 vs measured 11.36 ms/token (CI 9.90–12.52); cross-session inputs |
+| P3 locking the model in RAM shrinks the gain below +9.7% | NOT_SUPPORTED | `examples/batch_d_aggregate.json` | lock requested and unwarned, not certified; system paging counters only; no causal conclusion |
+| Fixed-length benchmark 11 → 14: +9.5% | DESCRIPTIVE | `examples/batch_d_aggregate.json` | different benchmark; no outcome by design |
+| Answer forcing recovers capped held-out traces (23/62) | SUPPORTED | `examples/batch_d_aggregate.json` | synthetic 80-task workload; all baselines wrong, so no losses possible; 20/23 from one family; three forcing texts nearly identical in effect |
+| Turing no-tensor-core warning in archived logs | NOT_FOUND | `examples/batch_d_aggregate.json` | archived logs only; scan coverage not recorded; conditional rebuild (Batch F) not run |
