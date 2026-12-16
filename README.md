@@ -7,7 +7,9 @@ Testbed: Ryzen 5 5600H, 16 GiB DDR4-3200, GTX 1650 (4 GiB), Windows 11, llama.cp
 ## Key findings
 
 - **The smaller model that fits in VRAM wins on throughput.** A 4B model fully on the GPU produced **6.24× more correct answers per hour** than a 9B model partly offloaded to the CPU (95% CI 5.57–7.12×). The cost is accuracy: **90% → 81%**. The drop is significant on GSM8K (−14 pp) and inconclusive on ARC-Challenge (−4 pp, CI −10 to +2).
-- **GPU layer placement matters, but much less.** Moving the 9B from 11 to 14 GPU layers raised decode speed by **+10.7%** (replicated; the original measurement was +9.73%). A memory-bandwidth model explains about two-thirds of the gain; the rest is under investigation.
+- **GPU layer placement matters, but much less.** Moving the 9B from 11 to 14 GPU layers raised decode speed by **+10.7%** (replicated; the original measurement was +9.73%), and by **+11.4%** with the model locked in RAM. Independently measured memory bandwidths predict **8.0 of the 11.4 ms per token** saved; about 3.3 ms per token is unexplained. Locking the model in RAM did not shrink the gain, so paging from the USB drive is not a supported explanation.
+- **Reruns are byte-identical, and a placement change rarely changes correctness.** Rerunning the 9B at 14 layers on the same 200 questions reproduced all 200 answers byte for byte. Running it at 11 layers instead changed the wording of 53% of answers but the correctness of 1 in 160 (0.6%), which sets the noise floor for later accuracy claims.
+- **Forcing an answer when thinking runs out recovers some failures, unevenly.** Replaying 99 thinking traces cut off at a 1,024-token cap with a forced final answer recovered 36 of them, including 23 of 62 held-out traces (37%, 95% CI 26–50%). Twenty of those 23 came from one of four task families, and three different forcing texts produced identical answer text on 91 of 99 traces and identical correctness outcomes on 98 of 99 traces.
 - **Measurement traps were caught and corrected.**
   - A 128-token generation cap made ARC accuracy look like 22% instead of 90%.
   - Strict JSON parsing marked 36 correct 4B answers wrong on one workload. That is an output-format compliance issue, not a capability gap.
@@ -79,16 +81,45 @@ Tuner safety input: C's minimum observed free VRAM was 353 MiB versus the 256 Mi
 
 ![Batch C accuracy, efficiency and decode throughput](docs/assets/batch_c.svg)
 
+### Batch D: noise floor, placement decomposition and answer forcing
+
+Pre-registered predictions (D-001) were committed and hashed before any run. Outcomes use SUPPORTED / NOT SUPPORTED / INCONCLUSIVE / BLOCKED; negative results are reported in full.
+
+| Test | Result | Outcome |
+|---|---|---|
+| Noise floor: 9B@14 rerun, 200 Batch C items | 0/200 correctness changes (95% CI 0–1.9%); 0/200 wording changes | Descriptive |
+| Noise floor: 9B@14 vs 9B@11, 160 matched items | 1/160 correctness changes (0.6%, CI 0.1–3.5%); 85/160 wording changes | Descriptive; floor 0.625% |
+| Bytes moved, 11 → 14 layers | Layers 19–21, 385,355,264 B (367.5 MiB), matching the change in GPU model buffer; output head on the GPU at 11 layers | Confirmed |
+| P1: effective bandwidth within the predicted range | CPU 33.8 GB/s (predicted 28–31); GPU 114.5 GB/s (predicted ≥110) | NOT SUPPORTED |
+| P2: bandwidth model predicts the time saved | Predicted 8.02 ms/token; measured 11.36 ms/token (95% CI 9.90–12.52), 10 matched pairs | NOT SUPPORTED |
+| P3: locking the model in RAM shrinks the gain below +9.7% | +11.4% (8.99 → 10.01 tokens/s) | NOT SUPPORTED |
+| Fixed-length benchmark, 128 tokens | +9.5% from 11 to 14 layers | Descriptive |
+| Answer forcing, held-out capped traces | 23/62 recovered (37%, CI 26–50%), 0 lost; exact McNemar, Holm-adjusted p = 7.2 × 10⁻⁷ | SUPPORTED |
+| Turing no-tensor-core warning in archived logs | Not found in the scanned logs | Descriptive; conditional rebuild (Batch F) not run |
+
+![Batch D: measured time saved by moving three layers to the GPU vs the bandwidth prediction](docs/assets/batch_d.svg)
+
+Hardware card: Ryzen 5 5600H, 16 GiB DDR4-3200 dual channel (51.2 GB/s theoretical peak), GTX 1650 laptop 4 GiB (Turing, no tensor cores; memory type not measured, 128 or 192 GB/s by specification), Windows 11, llama.cpp b13171, models on a USB hard drive.
+
+Notes and limitations:
+
+- Effective bandwidth is weight bytes read per token times tokens per second, not a hardware counter. CPU bandwidth came from the 9B fully on the CPU; GPU bandwidth came from the 4B fully on the GPU.
+- The bandwidth and latency measurements come from separate sessions, which started 2.2 °C apart at idle.
+- "Locked in RAM" means memory locking was requested, the runtime confirmed the lock mode in its log and reported no lock warnings in any of the 20 runs. It does not certify that every page stayed resident, and paging was measured only through system-wide counters. The result does not establish what causes the remaining ~3.3 ms; untested candidates include per-layer CPU work in the DeltaNet layers and transfer or synchronisation overhead.
+- The 11.36 ms figure uses the runtime's reported decode rate, which this llama.cpp build computes over 63 of the 64 generated tokens; using all 64 tokens gives 11.19 ms (CI 9.75–12.33), with the same outcome.
+- Answer forcing used a separate 80-task synthetic workload (H09), not GSM8K or ARC. Every held-out trace in the test had originally been wrong, so no losses were possible and the significance test only shows that recoveries occurred. Recovery was concentrated: 20/20 in one family on the held-out split but 2/10 in the same family on the development split, a difference not yet explained. Recovery exceeded the pre-registered 10–30% prior.
+- Answer forcing ran on this one laptop, at 14 GPU layers, which is a different configuration from the one that originally produced the traces.
+
 ## Interpretation
 
 Generating text one token at a time is usually limited by memory bandwidth, because every weight is read once per token.
 
-- Moving 11→14 layers shifted about 367.5 MiB of weights from system RAM to VRAM.
-- A simple bandwidth model (assumed 38.4/96 GB/s) predicts **+5.7%**.
-- Per-tensor accounting refines this to **+6.57%**.
-- The measured gain is **+9.73%**, replicated at **+10.69%**.
+- Moving 11→14 layers shifts layers 19–21, 367.5 MiB of weights, from system RAM to VRAM (confirmed from the runtime's buffer report in Batch D).
+- Before Batch D, assumed bandwidths (38.4/96 GB/s) predicted **+5.7%**, and per-tensor accounting **+6.57%**, against a measured **+9.73%** (replicated at **+10.69%**).
+- Batch D measured the bandwidths instead: **33.8 GB/s** effective on the CPU and **114.5 GB/s** on the GPU. With those, the model predicts **8.0 ms per token** saved.
+- The measured saving, with the model locked in RAM, is **11.4 ms per token** (95% CI 9.9–12.5).
 
-The model explains about two-thirds of the measured time saving. Batch D tests the remaining candidates: real CPU and GPU bandwidth, per-layer differences, paging from the USB drive (`--mlock`), and fixed-length runs. Until then the gap is an open question, not a claim.
+Measured bandwidths explain about 70% of the saving. Locking the model in RAM did not shrink the gain, so paging from the USB drive is not a supported explanation for the remaining ~3.3 ms per token. It is an open question, not a claim.
 
 ## Quickstart
 
