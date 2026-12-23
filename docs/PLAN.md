@@ -32,7 +32,7 @@ Weights are a rough share of total v0.1 effort. **Done ≈ 23%.**
 - N4 fails → `tune` uses measured cells only.
 
 **Calendar constraints:**
-- Runs are scheduled around the owner's availability, with no runs on planned exam days.
+- Runs are scheduled around the owner's availability.
 - Long runs go overnight with the watchdog.
 
 ### 6. Insights from the offline review (to apply)
