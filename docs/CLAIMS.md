@@ -54,7 +54,7 @@
 | P3 locking the model in RAM shrinks the gain below +9.7% | NOT_SUPPORTED | `examples/batch_d_aggregate.json` | lock requested and unwarned, not certified; system paging counters only; no causal conclusion |
 | Fixed-length benchmark 11 → 14: +9.5% | DESCRIPTIVE | `examples/batch_d_aggregate.json` | different benchmark; no outcome by design |
 | Answer forcing recovers capped held-out traces (23/62) | SUPPORTED | `examples/batch_d_aggregate.json` | synthetic 80-task workload; all baselines wrong, so no losses possible; 20/23 from one family; three forcing texts nearly identical in effect |
-| Turing no-tensor-core warning in archived logs | NOT_FOUND | `examples/batch_d_aggregate.json` | archived logs only; scan coverage not recorded; conditional rebuild (Batch F) not run |
+| Turing no-tensor-core warning on this GPU and build | PRESENT (corrected 23 December 2026; was NOT_FOUND) | `examples/batch_d_aggregate.json` | the first scan covered three archives older than the Batch D runs; the warning does not show that a rebuild is faster; conditional rebuild (Batch F) not run |
 
 ## Batch E — E-001
 

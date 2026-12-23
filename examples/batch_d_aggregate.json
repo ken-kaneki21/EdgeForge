@@ -120,6 +120,15 @@
   },
   "N10": {
     "archives_scanned": 3,
+    "correction": {
+      "batch_d_files_read": 2639,
+      "batch_d_logs_with_warning": 4,
+      "check_receipt_sha256": "a0eb4a4ee250654bd08dc920ae1fbf88215c92ac638244b41ef4d6a61508c3ed",
+      "date": "2026-12-23",
+      "native_check": "PRESENT",
+      "outcome": "PRESENT",
+      "reason": "The original scan was fixed before the Batch D runs and covered three older archives, not the logs those runs produced."
+    },
     "coverage_recorded": false,
     "outcome": "NOT_FOUND",
     "warning_matches": 0
@@ -511,7 +520,7 @@
     ]
   },
   "batch": "D-001",
-  "batch_F": "BLOCKED (pre-decided rule: N10 warning absent)",
+  "batch_F": "NOT RUN (earlier reason, N10 warning absent, withdrawn 2026-12-23)",
   "hardware_card": {
     "cpu": "Ryzen 5 5600H",
     "gpu": "GTX 1650 laptop 4 GiB (Turing, no tensor cores)",

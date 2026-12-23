@@ -31,7 +31,8 @@ class BatchDAggregateTests(unittest.TestCase):
         self.assertEqual((round(p['predicted_ms'],2),round(p['measured_ms'],2),[round(x,2) for x in p['ci95']],p['valid_pairs']),(8.02,11.36,[9.90,12.52],10))
         self.assertEqual((round(q['gain_percent'],1),round(q['median_tps_11'],2),round(q['median_tps_14'],2),q['threshold_percent'],q['lock_trials_pass']),(11.4,8.99,10.01,9.7,20))
         self.assertEqual((a['R1']['tokens'],round(a['R1']['gain_percent'],1)),(128,9.5));self.assertEqual((f['recovered'],f['n'],f['losses'],round(100*f['recovered']/f['n']),[round(100*x) for x in f['wilson95']],format(f['holm_p'],'.1e')),(23,62,0,37,[26,50],'7.2e-07'))
-        self.assertEqual((a['N1']['identical_answer_text_traces'],a['N1']['identical_correctness_traces'],a['N1']['n_traces']),(91,98,99));self.assertEqual(a['N10']['warning_matches'],0);self.assertEqual(a['N10']['archives_scanned'],3);self.assertFalse(a['N10']['coverage_recorded']);self.assertEqual(a['N10']['outcome'],'NOT_FOUND');self.assertEqual(a['batch_F'],'BLOCKED (pre-decided rule: N10 warning absent)')
+        self.assertEqual((a['N1']['identical_answer_text_traces'],a['N1']['identical_correctness_traces'],a['N1']['n_traces']),(91,98,99));self.assertEqual(a['N10']['warning_matches'],0);self.assertEqual(a['N10']['archives_scanned'],3);self.assertFalse(a['N10']['coverage_recorded']);self.assertEqual(a['N10']['outcome'],'NOT_FOUND');self.assertEqual(a['batch_F'],'NOT RUN (earlier reason, N10 warning absent, withdrawn 2026-12-23)')
+        fix=a['N10']['correction']; self.assertEqual((fix['outcome'],fix['native_check'],fix['batch_d_logs_with_warning'],fix['date']),('PRESENT','PRESENT',4,'2026-12-23'));self.assertRegex(fix['check_receipt_sha256'],r'^[0-9a-f]{64}$')
         self.assertEqual((round(p['predicted_ms'],1),round(p['measured_ms'],1),round(p['residual_ms'],1)),(8.0,11.4,3.3));self.assertEqual(round(p['predicted_ms']/p['measured_ms']*100,-1),70)
         self.assertEqual((round(p['sensitivity_64token']['measured_ms'],2),[round(x,2) for x in p['sensitivity_64token']['ci95']]),(11.19,[9.75,12.33]))
         self.assertEqual((a['N1']['pooled_F1']['recovered'],a['N1']['pooled_F1']['n']),(36,99))
@@ -54,7 +55,7 @@ class BatchDAggregateTests(unittest.TestCase):
             (f'+{q["gain_percent"]:.1f}% ({q["median_tps_11"]:.2f} → {q["median_tps_14"]:.2f} tokens/s)',q['verdict']),
             (f'+{a["R1"]["gain_percent"]:.1f}% from 11 to 14 layers','Descriptive'),
             (f'{f["recovered"]}/{f["n"]} recovered ({f["recovered"]/f["n"]*100:.0f}%, CI {fc[0]*100:.0f}–{fc[1]*100:.0f}%), {f["losses"]} lost; exact McNemar, Holm-adjusted p = {mant} × 10{power}',a['N1']['verdict_H1']),
-            ('Not found in the scanned logs','Descriptive; conditional rebuild (Batch F) not run')]
+            (f'Present in {fix["batch_d_logs_with_warning"]} Batch D logs (corrected 23 December 2026)','Descriptive; conditional rebuild (Batch F) not run')]
         self.assertEqual(actual,expected)
         self.assertIn(f'{rr["n_used"]} Batch C items',table[1][0]);self.assertIn(f'{vb["n_used"]} matched items',table[2][0]);self.assertIn(f'+{q["threshold_percent"]:g}%',table[6][0]);self.assertIn(f'{a["R1"]["tokens"]} tokens',table[7][0])
         # R3 also preserves pre-D context; do not fabricate these historical values in the new aggregate.

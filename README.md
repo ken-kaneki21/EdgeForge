@@ -96,7 +96,7 @@ Pre-registered predictions (D-001) were committed and hashed before any run. Out
 | P3: locking the model in RAM shrinks the gain below +9.7% | +11.4% (8.99 → 10.01 tokens/s) | NOT SUPPORTED |
 | Fixed-length benchmark, 128 tokens | +9.5% from 11 to 14 layers | Descriptive |
 | Answer forcing, held-out capped traces | 23/62 recovered (37%, CI 26–50%), 0 lost; exact McNemar, Holm-adjusted p = 7.2 × 10⁻⁷ | SUPPORTED |
-| Turing no-tensor-core warning in archived logs | Not found in the scanned logs | Descriptive; conditional rebuild (Batch F) not run |
+| Turing no-tensor-core warning | Present in 4 Batch D logs (corrected 23 December 2026) | Descriptive; conditional rebuild (Batch F) not run |
 
 ![Batch D: measured time saved by moving three layers to the GPU vs the bandwidth prediction](docs/assets/batch_d.svg)
 
@@ -110,6 +110,7 @@ Notes and limitations:
 - The 11.36 ms figure uses the runtime's reported decode rate, which this llama.cpp build computes over 63 of the 64 generated tokens; using all 64 tokens gives 11.19 ms (CI 9.75–12.33), with the same outcome.
 - Answer forcing used a separate 80-task synthetic workload (H09), not GSM8K or ARC. Every held-out trace in the test had originally been wrong, so no losses were possible and the significance test only shows that recoveries occurred. Recovery was concentrated: 20/20 in one family on the held-out split but 2/10 in the same family on the development split, a difference not yet explained. Recovery exceeded the pre-registered 10–30% prior.
 - Answer forcing ran on this one laptop, at 14 GPU layers, which is a different configuration from the one that originally produced the traces.
+- Correction, 23 December 2026: this section first said the no-tensor-core warning was not found, and gave that as the reason for not running Batch F. That scan was fixed before the Batch D runs and covered three older archives, so it could not include the logs those runs produced. The warning is in four of them, and a direct check of the same llama.cpp build on this laptop printed it again. No other Batch D result changes. The warning alone does not show that a rebuild would be faster.
 
 ### Batch E: do probability shifts predict wrong answers?
 
