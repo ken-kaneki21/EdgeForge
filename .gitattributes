@@ -1,2 +1,4 @@
 # Preserve byte-exact deterministic Batch D chart.
 docs/assets/batch_d.svg text eol=lf
+# Preserve byte-exact deterministic Batch E chart.
+docs/assets/batch_e.svg text eol=lf

@@ -1,0 +1,172 @@
+{
+  "accuracy": {
+    "FAOFF": {
+      "cap_hits": 10,
+      "correct": 174,
+      "n": 200
+    },
+    "REF": {
+      "cap_hits": 11,
+      "correct": 173,
+      "n": 200
+    },
+    "VQ4": {
+      "cap_hits": 11,
+      "correct": 176,
+      "n": 200
+    },
+    "VQ8": {
+      "cap_hits": 7,
+      "correct": 177,
+      "n": 200
+    }
+  },
+  "batch": "E-001",
+  "interpretation": {
+    "inside": "same as reference for batched scoring",
+    "kld_accuracy_agreement": "INCONCLUSIVE",
+    "limitations": [
+      "one model, laptop and seed; DEV only",
+      "fixed arm order",
+      "shared reference, overlapping gains",
+      "V quantization forces flash attention and V rotation",
+      "JIT library loaded during VQ4 and FAOFF accuracy; effect unknown",
+      "earlier stopped attempts excluded",
+      "no accuracy test for L12, L13 or L14"
+    ],
+    "outside": "needs an accuracy test, not rejected"
+  },
+  "kld": {
+    "FAOFF": {
+      "mean_kld_nats": "0.004541",
+      "p999_kld_nats": "0.670462",
+      "top1_flip_rate": "0.00733",
+      "within_limits": false
+    },
+    "L12": {
+      "mean_kld_nats": "0.000000",
+      "p999_kld_nats": "0.000052",
+      "top1_flip_rate": "0.00024",
+      "within_limits": true
+    },
+    "L13": {
+      "mean_kld_nats": "0.000000",
+      "p999_kld_nats": "0.000052",
+      "top1_flip_rate": "0.00024",
+      "within_limits": true
+    },
+    "L14": {
+      "mean_kld_nats": "0.000096",
+      "p999_kld_nats": "0.002930",
+      "top1_flip_rate": "0.00415",
+      "within_limits": false
+    },
+    "VQ4": {
+      "mean_kld_nats": "0.016728",
+      "p999_kld_nats": "5.146478",
+      "top1_flip_rate": "0.01515",
+      "within_limits": false
+    },
+    "VQ8": {
+      "mean_kld_nats": "0.006290",
+      "p999_kld_nats": "0.840897",
+      "top1_flip_rate": "0.00831",
+      "within_limits": false
+    }
+  },
+  "kv_cache_mib": {
+    "REF": 64,
+    "VQ4": 41,
+    "VQ8": 49
+  },
+  "ni_margin_pp": 0.625,
+  "paired": {
+    "FAOFF": {
+      "both_correct": 172,
+      "both_wrong": 25,
+      "candidate_only": 2,
+      "ci95_pp": [
+        -3.064152250198792,
+        3.9931754411340448
+      ],
+      "delta_pp": 0.5,
+      "holm_p": 1.0,
+      "ni_loss_upper_pp": 3.306582098006901,
+      "ni_verdict": "INCONCLUSIVE",
+      "reference_only": 1,
+      "significant": false
+    },
+    "VQ4": {
+      "both_correct": 171,
+      "both_wrong": 22,
+      "candidate_only": 5,
+      "ci95_pp": [
+        -3.318135302779446,
+        6.175860120313222
+      ],
+      "delta_pp": 1.5,
+      "holm_p": 0.90625,
+      "ni_loss_upper_pp": 3.631739357769674,
+      "ni_verdict": "INCONCLUSIVE",
+      "reference_only": 2,
+      "significant": false
+    },
+    "VQ8": {
+      "both_correct": 172,
+      "both_wrong": 22,
+      "candidate_only": 5,
+      "ci95_pp": [
+        -2.466550400214872,
+        6.253298408683901
+      ],
+      "delta_pp": 2.0,
+      "holm_p": 0.65625,
+      "ni_loss_upper_pp": 2.7589384388470544,
+      "ni_verdict": "INCONCLUSIVE",
+      "reference_only": 1,
+      "significant": false
+    }
+  },
+  "post_hoc": {
+    "excluding_either_cap_hit": {
+      "FAOFF": {
+        "gained": 0,
+        "lost": 1
+      },
+      "VQ4": {
+        "gained": 2,
+        "lost": 1
+      },
+      "VQ8": {
+        "gained": 1,
+        "lost": 0
+      }
+    },
+    "gains_total": 12,
+    "gains_with_reference_cap_hit": 9,
+    "losses_total": 4,
+    "losses_with_candidate_cap_hit": 2,
+    "not_frozen_test": true
+  },
+  "schema": "edgeforge.batch_e.aggregate.v1",
+  "scope": {
+    "hardware": "one consumer laptop",
+    "holdout_used": false,
+    "items_per_arm": 200,
+    "kld_batch_size": 128,
+    "kld_positions": 4092,
+    "model": "modified 9B"
+  },
+  "sources": {
+    "final_reviewer_report_sha256": "0182950b5da80c8bc69ef0d843247a7d3484648536d56912c20cdff89593247d",
+    "g3_results_sha256": "5e202f5a30b5b474852fd3c9f90d10fb1d38d54db19feeacc0b664ea673e3dd9",
+    "kld_recovery_receipt_sha256": "32e7eeba3e43f8985914f2496ad3f3755b88fc04e6fdc39322cd7ebfe1d38d70",
+    "session_audit_sha256": "3a35afaaf02d3235ade0fd94c09b19066e58b08365f940b0a59cf14a30e34db4",
+    "signoff_sha256": "254818c8546a3d3bd118dc02918c040c1276eefd1a491f34dc4d8d23823b7d03"
+  },
+  "thresholds": {
+    "mean_kld_nats": "0.000000",
+    "p999_kld_nats": "0.000052",
+    "top1_flip_rate": "0.00024"
+  }
+}
