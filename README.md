@@ -10,6 +10,7 @@ Testbed: Ryzen 5 5600H, 16 GiB DDR4-3200, GTX 1650 (4 GiB), Windows 11, llama.cp
 - **GPU layer placement matters, but much less.** Moving the 9B from 11 to 14 GPU layers raised decode speed by **+10.7%** (replicated; the original measurement was +9.73%), and by **+11.4%** with the model locked in RAM. Independently measured memory bandwidths predict **8.0 of the 11.4 ms per token** saved; about 3.3 ms per token is unexplained. Locking the model in RAM did not shrink the gain, so paging from the USB drive is not a supported explanation.
 - **Reruns are byte-identical, and a placement change rarely changes correctness.** Rerunning the 9B at 14 layers on the same 200 questions reproduced all 200 answers byte for byte. Running it at 11 layers instead changed the wording of 53% of answers but the correctness of 1 in 160 (0.6%), which sets the noise floor for later accuracy claims.
 - **Forcing an answer when thinking runs out recovers some failures, unevenly.** Replaying 99 thinking traces cut off at a 1,024-token cap with a forced final answer recovered 36 of them, including 23 of 62 held-out traces (37%, 95% CI 26–50%). Twenty of those 23 came from one of four task families, and three different forcing texts produced identical answer text on 91 of 99 traces and identical correctness outcomes on 98 of 99 traces.
+- **Token-probability shifts and accuracy gave different signals.** Quantizing part of the attention cache, or turning flash attention off, measurably shifted the 9B's token probabilities. A paired test on 200 questions found no statistically significant accuracy change, but it was too small to rule out losses of up to 3.6 points.
 - **Measurement traps were caught and corrected.**
   - A 128-token generation cap made ARC accuracy look like 22% instead of 90%.
   - Strict JSON parsing marked 36 correct 4B answers wrong on one workload. That is an output-format compliance issue, not a capability gap.
@@ -109,6 +110,45 @@ Notes and limitations:
 - The 11.36 ms figure uses the runtime's reported decode rate, which this llama.cpp build computes over 63 of the 64 generated tokens; using all 64 tokens gives 11.19 ms (CI 9.75–12.33), with the same outcome.
 - Answer forcing used a separate 80-task synthetic workload (H09), not GSM8K or ARC. Every held-out trace in the test had originally been wrong, so no losses were possible and the significance test only shows that recoveries occurred. Recovery was concentrated: 20/20 in one family on the held-out split but 2/10 in the same family on the development split, a difference not yet explained. Recovery exceeded the pre-registered 10–30% prior.
 - Answer forcing ran on this one laptop, at 14 GPU layers, which is a different configuration from the one that originally produced the traces.
+
+### Batch E: do probability shifts predict wrong answers?
+
+KL divergence (KLD) measures how far a setting moves the model's token probabilities from a reference. Batch E asked whether it agrees with a direct accuracy test. The reference is the 9B with 11 layers on the GPU. The limits were set before any candidate was measured, from the difference between repeated reference runs.
+
+**Step 1: KLD on 4,092 token positions**
+
+| Change from the reference | Mean KLD (nats) | p99.9 KLD | Top token changed | Same as reference? |
+|---|---:|---:|---:|---|
+| 12 or 13 GPU layers | 0.000000 | 0.000052 | 0.024% | Yes |
+| 14 GPU layers | 0.000096 | 0.002930 | 0.415% | No |
+| Flash attention off | 0.004541 | 0.670462 | 0.733% | No |
+| V cache at 8 bits (q8_0) | 0.006290 | 0.840897 | 0.831% | No |
+| V cache at 4 bits (q4_0) | 0.016728 | 5.146478 | 1.515% | No |
+
+**Step 2: accuracy of the three most different settings, on the same 200 questions**
+
+The reference answered 173 of 200 correctly (86.5%).
+
+| Setting | Correct | Lost / gained | Change (95% CI), points | Holm-adjusted p | Largest loss not ruled out | No loss above 0.625 points? |
+|---|---:|---:|---|---:|---:|---|
+| V cache at 4 bits | 176/200 | 2 / 5 | +1.5 (−3.3 to +6.2) | 0.91 | 3.6 points | INCONCLUSIVE |
+| V cache at 8 bits | 177/200 | 1 / 5 | +2.0 (−2.5 to +6.3) | 0.66 | 2.8 points | INCONCLUSIVE |
+| Flash attention off | 174/200 | 1 / 2 | +0.5 (−3.1 to +4.0) | 1.00 | 3.3 points | INCONCLUSIVE |
+
+KLD flagged all three settings and the accuracy test found no significant change in any of them. With 200 questions this cannot show whether KLD is stricter than accuracy needs or the accuracy test missed a small loss.
+
+**How EdgeForge will use this:** a setting inside the KLD limits is treated as the same as the reference for batched scoring. A setting outside them needs an accuracy test. It is not rejected on KLD alone.
+
+Notes and limitations:
+
+- The gains are not evidence of improvement. In 9 of the 12, the reference hit the 512-token limit before answering. Leaving out questions where either run hit the limit, lost / gained becomes 1 / 2, 0 / 1 and 1 / 0. This breakdown was made after seeing the results.
+- All three comparisons share one reference run, so they are not independent.
+- The 0.625-point test was expected to be inconclusive at this sample size. A significant result needed at least 7 changes in one direction and none in the other.
+- KLD was measured in batches of 128 tokens, where llama.cpp moves CPU-layer work to the GPU. The match at 12 and 13 layers does not cover normal token-by-token generation, and 12, 13 and 14 layers were not tested for accuracy.
+- Quantizing the V cache also forces flash attention on and turns on a rotation step in llama.cpp, so the effect is not due to bit width alone. Only 8 of the model's 32 layers have this cache. It shrank from 64 MiB to 41 MiB at 4 bits and 49 MiB at 8 bits.
+- An NVIDIA just-in-time compiler library loaded partway through the 4-bit and flash-attention-off runs but was not seen in the others. Its effect is unknown.
+- Several earlier attempts were stopped by safety checks or software faults before the accuracy run completed. No accuracy scores came from those attempts.
+- One laptop, one modified 9B model, one seed and development questions only. The final holdout was not used.
 
 ## Interpretation
 
