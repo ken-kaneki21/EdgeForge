@@ -55,3 +55,13 @@
 | Fixed-length benchmark 11 → 14: +9.5% | DESCRIPTIVE | `examples/batch_d_aggregate.json` | different benchmark; no outcome by design |
 | Answer forcing recovers capped held-out traces (23/62) | SUPPORTED | `examples/batch_d_aggregate.json` | synthetic 80-task workload; all baselines wrong, so no losses possible; 20/23 from one family; three forcing texts nearly identical in effect |
 | Turing no-tensor-core warning in archived logs | NOT_FOUND | `examples/batch_d_aggregate.json` | archived logs only; scan coverage not recorded; conditional rebuild (Batch F) not run |
+
+## Batch E — E-001
+
+| Claim | Status | Evidence | Limitation |
+|---|---|---|---|
+| 12 and 13 GPU layers stay within the KLD limits against 11 layers | VERIFIED | `examples/batch_e_aggregate.json` | batched scoring only; not token-by-token generation; accuracy not tested |
+| 14 GPU layers, V cache q8_0, V cache q4_0 and flash attention off exceed the KLD limits | VERIFIED | `examples/batch_e_aggregate.json` | limits come from repeated reference runs; they test sameness, not quality |
+| No accuracy loss above 0.625 points for q4_0, q8_0 or flash attention off | INCONCLUSIVE | `examples/batch_e_aggregate.json` | 200 items; losses up to 3.6, 2.8 and 3.3 points not ruled out |
+| Accuracy differs from the reference for q4_0, q8_0 or flash attention off | INCONCLUSIVE | `examples/batch_e_aggregate.json` | none significant after Holm; 9 of 12 gains are reference answers that hit the token limit |
+| KLD and paired accuracy agree | INCONCLUSIVE | `examples/batch_e_aggregate.json` | KLD flagged all three, accuracy none; too few items and settings to resolve |
