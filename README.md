@@ -135,6 +135,8 @@ The reference answered 173 of 200 correctly (86.5%).
 | V cache at 8 bits | 177/200 | 1 / 5 | +2.0 (−2.5 to +6.3) | 0.66 | 2.8 points | INCONCLUSIVE |
 | Flash attention off | 174/200 | 1 / 2 | +0.5 (−3.1 to +4.0) | 1.00 | 3.3 points | INCONCLUSIVE |
 
+![Batch E: paired accuracy change for three settings, with 95% intervals that all include zero](docs/assets/batch_e.svg)
+
 KLD flagged all three settings and the accuracy test found no significant change in any of them. With 200 questions this cannot show whether KLD is stricter than accuracy needs or the accuracy test missed a small loss.
 
 **How EdgeForge will use this:** a setting inside the KLD limits is treated as the same as the reference for batched scoring. A setting outside them needs an accuracy test. It is not rejected on KLD alone.
