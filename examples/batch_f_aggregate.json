@@ -1,0 +1,110 @@
+{
+  "batch": "F-001",
+  "change": {
+    "compiled_locally": true,
+    "cuda_architectures": "61-virtual;80-virtual",
+    "file_replaced": "ggml-cuda.dll",
+    "force_mmq": true
+  },
+  "date": "2026-12-23",
+  "kld": {
+    "rebuild": {
+      "maximum_kld_nats": "11.651606",
+      "mean_kld_nats": "0.006426",
+      "median_kld_nats": "0.000029",
+      "p999_kld_nats": "1.239707",
+      "top1_flip_rate": "0.00831"
+    },
+    "stock": {
+      "mean_kld_nats": "0.000000",
+      "p999_kld_nats": "0.000052",
+      "top1_flip_rate": "0.00024"
+    }
+  },
+  "predictions": {
+    "made_before_run": true,
+    "rebuild_kld": {
+      "mean_kld_nats": [
+        "-0.000001",
+        "0.000500"
+      ],
+      "p999_kld_nats": [
+        "0",
+        "0.010000"
+      ],
+      "top1_flip_rate": [
+        "0",
+        "0.005"
+      ]
+    },
+    "speed_change_pct": [
+      "-10",
+      "35"
+    ]
+  },
+  "rule": {
+    "kld_limits": {
+      "mean_kld_nats": "0.000000",
+      "p999_kld_nats": "0.000052",
+      "top1_flip_rate": "0.00024"
+    },
+    "min_prompt_speed_ratio": "1.10"
+  },
+  "schema": "edgeforge.batch_f.aggregate.v1",
+  "scope": {
+    "accuracy_tested": false,
+    "hardware": "one consumer laptop, GTX 1650 4 GiB",
+    "holdout_used": false,
+    "independent_pre_run_review": false,
+    "kld_batch_size": 128,
+    "kld_gpu_layers": 11,
+    "kld_positions": 4092,
+    "model": "modified 9B",
+    "pairs": 5,
+    "runtime": "llama.cpp b13171",
+    "speed_batch_size": 256,
+    "speed_gpu_layers": 14,
+    "speed_microbatch_size": 128
+  },
+  "sources": {
+    "evidence_zip_sha256": "da9df2b8c1ce4852aeac18f60357b3122692768dc3becfae50ca2c0b11543d6a",
+    "package_manifest_sha256": "08837acd9c1b671e4f96a083f160e55d6f08634b4f043f57027e0e55c6bce65e",
+    "protocol_sha256": "30d24cce160fdf8e0026c47a09e03784ee225b24a5efbbd5743ebddf6b73f397",
+    "rebuilt_dll_sha256": "e9ac723ba5ad1ec208be0d8a5c5e5fb3e06172a25454aa42bfb8b79a4eaea185"
+  },
+  "speed_tokens_per_s": {
+    "rebuild": {
+      "pp512": [
+        151.651405,
+        151.842458,
+        151.635165,
+        151.781636,
+        151.733407
+      ],
+      "tg128": [
+        9.646084,
+        9.695684,
+        9.69167,
+        9.635532,
+        9.561396
+      ]
+    },
+    "stock": {
+      "pp512": [
+        67.346702,
+        67.41053,
+        67.440219,
+        67.406476,
+        67.452123
+      ],
+      "tg128": [
+        9.660213,
+        9.634854,
+        9.595682,
+        9.660563,
+        9.636397
+      ]
+    }
+  },
+  "verdict": "NOT_ADOPTED"
+}

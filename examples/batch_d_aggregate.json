@@ -520,7 +520,7 @@
     ]
   },
   "batch": "D-001",
-  "batch_F": "NOT RUN (earlier reason, N10 warning absent, withdrawn 2026-12-23)",
+  "batch_F": "RUN SEPARATELY 2026-12-23, see batch_f_aggregate.json",
   "hardware_card": {
     "cpu": "Ryzen 5 5600H",
     "gpu": "GTX 1650 laptop 4 GiB (Turing, no tensor cores)",

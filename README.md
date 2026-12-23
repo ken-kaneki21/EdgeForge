@@ -11,6 +11,7 @@ Testbed: Ryzen 5 5600H, 16 GiB DDR4-3200, GTX 1650 (4 GiB), Windows 11, llama.cp
 - **Reruns are byte-identical, and a placement change rarely changes correctness.** Rerunning the 9B at 14 layers on the same 200 questions reproduced all 200 answers byte for byte. Running it at 11 layers instead changed the wording of 53% of answers but the correctness of 1 in 160 (0.6%), which sets the noise floor for later accuracy claims.
 - **Forcing an answer when thinking runs out recovers some failures, unevenly.** Replaying 99 thinking traces cut off at a 1,024-token cap with a forced final answer recovered 36 of them, including 23 of 62 held-out traces (37%, 95% CI 26–50%). Twenty of those 23 came from one of four task families, and three different forcing texts produced identical answer text on 91 of 99 traces and identical correctness outcomes on 98 of 99 traces.
 - **Token-probability shifts and accuracy gave different signals.** Quantizing part of the attention cache, or turning flash attention off, measurably shifted the 9B's token probabilities. A paired test on 200 questions found no statistically significant accuracy change, but it was too small to rule out losses of up to 3.6 points.
+- **A rebuilt GPU library read prompts 2.25× as fast, and was not adopted.** On this GTX 1650, compiling llama.cpp to use its older Pascal GPU code raised prompt speed from 67.4 to 151.7 tokens/s and left generation speed unchanged. It also moved the model's token probabilities past the limits fixed before the run, so EdgeForge keeps the official build. Its accuracy has not been tested.
 - **Measurement traps were caught and corrected.**
   - A 128-token generation cap made ARC accuracy look like 22% instead of 90%.
   - Strict JSON parsing marked 36 correct 4B answers wrong on one workload. That is an output-format compliance issue, not a capability gap.
@@ -96,7 +97,7 @@ Pre-registered predictions (D-001) were committed and hashed before any run. Out
 | P3: locking the model in RAM shrinks the gain below +9.7% | +11.4% (8.99 → 10.01 tokens/s) | NOT SUPPORTED |
 | Fixed-length benchmark, 128 tokens | +9.5% from 11 to 14 layers | Descriptive |
 | Answer forcing, held-out capped traces | 23/62 recovered (37%, CI 26–50%), 0 lost; exact McNemar, Holm-adjusted p = 7.2 × 10⁻⁷ | SUPPORTED |
-| Turing no-tensor-core warning | Present in 4 Batch D logs (corrected 23 December 2026) | Descriptive; conditional rebuild (Batch F) not run |
+| Turing no-tensor-core warning | Present in 4 Batch D logs (corrected 23 December 2026) | Descriptive; led to the rebuild test in Batch F |
 
 ![Batch D: measured time saved by moving three layers to the GPU vs the bandwidth prediction](docs/assets/batch_d.svg)
 
@@ -110,7 +111,7 @@ Notes and limitations:
 - The 11.36 ms figure uses the runtime's reported decode rate, which this llama.cpp build computes over 63 of the 64 generated tokens; using all 64 tokens gives 11.19 ms (CI 9.75–12.33), with the same outcome.
 - Answer forcing used a separate 80-task synthetic workload (H09), not GSM8K or ARC. Every held-out trace in the test had originally been wrong, so no losses were possible and the significance test only shows that recoveries occurred. Recovery was concentrated: 20/20 in one family on the held-out split but 2/10 in the same family on the development split, a difference not yet explained. Recovery exceeded the pre-registered 10–30% prior.
 - Answer forcing ran on this one laptop, at 14 GPU layers, which is a different configuration from the one that originally produced the traces.
-- Correction, 23 December 2026: this section first said the no-tensor-core warning was not found, and gave that as the reason for not running Batch F. That scan was fixed before the Batch D runs and covered three older archives, so it could not include the logs those runs produced. The warning is in four of them, and a direct check of the same llama.cpp build on this laptop printed it again. No other Batch D result changes. The warning alone does not show that a rebuild would be faster.
+- Correction, 23 December 2026: this section first said the no-tensor-core warning was not found, and gave that as the reason for not running Batch F. That scan was fixed before the Batch D runs and covered three older archives, so it could not include the logs those runs produced. The warning is in four of them, and a direct check of the same llama.cpp build on this laptop printed it again. No other Batch D result changes. The warning alone does not show that a rebuild would be faster; Batch F tested that.
 
 ### Batch E: do probability shifts predict wrong answers?
 
@@ -152,6 +153,33 @@ Notes and limitations:
 - An NVIDIA just-in-time compiler library loaded partway through the 4-bit and flash-attention-off runs but was not seen in the others. Its effect is unknown.
 - Several earlier attempts were stopped by safety checks or software faults before the accuracy run completed. No accuracy scores came from those attempts.
 - One laptop, one modified 9B model, one seed and development questions only. The final holdout was not used.
+
+### Batch F: is a build that uses older GPU code faster?
+
+llama.cpp warns that the GTX 1650 has no tensor cores and suggests a build that uses its Pascal GPU code instead. Batch F built that version, replacing one file (`ggml-cuda.dll`) in the official b13171 release, and compared the two.
+
+The rule was fixed before the run: adopt the rebuild only if it reads prompts at least 1.10× as fast **and** its token probabilities stay within Batch E's limits.
+
+| Measure | Official build | Rebuild | Needed | Result |
+|---|---:|---:|---:|---|
+| Reading a 512-token prompt, median of 5 | 67.4 tokens/s | 151.7 tokens/s | at least 1.10× | 2.25×, pass |
+| Generating 128 tokens, median of 5 | 9.64 tokens/s | 9.65 tokens/s | none | No clear change |
+| Mean KLD (nats) | 0.000000 | 0.006426 | at most 0.000000 | Fail |
+| p99.9 KLD (nats) | 0.000052 | 1.239707 | at most 0.000052 | Fail |
+| Top token changed | 0.024% | 0.831% | at most 0.024% | Fail |
+
+**Outcome: NOT ADOPTED.** All five pairs were between 2.248× and 2.253×, so the speed gain is consistent on this laptop. Later batches keep the official build.
+
+Notes and limitations:
+
+- This does not show that the rebuild gives worse answers. The KLD test asks whether the two builds behave the same, and accuracy was not measured. The shift is close to that of the 8-bit V cache in Batch E, where 200 questions showed no significant accuracy change, but that result cannot be carried over to this build.
+- The shift is uneven. The median position moved by 0.000029 nats and the largest by 11.651606.
+- The predictions were wrong. Prompt speed was expected to change by −10% to +35% and rose by 125%. All three KLD values for the rebuild were above their predicted ranges.
+- The gain applies to reading prompts, so it matters for long inputs and little for short questions with long answers.
+- Two build settings changed together and the file was compiled on this laptop, so the cause was not isolated.
+- Speed was measured with 14 GPU layers and KLD with 11 (4,092 token positions), both on the 9B. The 4B was not tested.
+- The checks before the run were scripted and were not independently reviewed. The results were recomputed from the raw logs afterwards by a separate reviewer, Claude, an AI model.
+- One laptop, five pairs, one modified 9B model. The final holdout was not used.
 
 ## Interpretation
 

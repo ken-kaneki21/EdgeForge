@@ -54,7 +54,7 @@
 | P3 locking the model in RAM shrinks the gain below +9.7% | NOT_SUPPORTED | `examples/batch_d_aggregate.json` | lock requested and unwarned, not certified; system paging counters only; no causal conclusion |
 | Fixed-length benchmark 11 → 14: +9.5% | DESCRIPTIVE | `examples/batch_d_aggregate.json` | different benchmark; no outcome by design |
 | Answer forcing recovers capped held-out traces (23/62) | SUPPORTED | `examples/batch_d_aggregate.json` | synthetic 80-task workload; all baselines wrong, so no losses possible; 20/23 from one family; three forcing texts nearly identical in effect |
-| Turing no-tensor-core warning on this GPU and build | PRESENT (corrected 23 December 2026; was NOT_FOUND) | `examples/batch_d_aggregate.json` | the first scan covered three archives older than the Batch D runs; the warning does not show that a rebuild is faster; conditional rebuild (Batch F) not run |
+| Turing no-tensor-core warning on this GPU and build | PRESENT (corrected 23 December 2026; was NOT_FOUND) | `examples/batch_d_aggregate.json` | the first scan covered three archives older than the Batch D runs; the warning does not show that a rebuild is faster; see Batch F |
 
 ## Batch E — E-001
 
@@ -65,3 +65,12 @@
 | No accuracy loss above 0.625 points for q4_0, q8_0 or flash attention off | INCONCLUSIVE | `examples/batch_e_aggregate.json` | 200 items; losses up to 3.6, 2.8 and 3.3 points not ruled out |
 | Accuracy differs from the reference for q4_0, q8_0 or flash attention off | INCONCLUSIVE | `examples/batch_e_aggregate.json` | none significant after Holm; 9 of 12 gains are reference answers that hit the token limit |
 | KLD and paired accuracy agree | INCONCLUSIVE | `examples/batch_e_aggregate.json` | KLD flagged all three, accuracy none; too few items and settings to resolve |
+
+## Batch F — F-001
+
+| Claim | Status | Evidence | Limitation |
+|---|---|---|---|
+| The Pascal-code rebuild reads a 512-token prompt 2.25× as fast as the official build | VERIFIED | `examples/batch_f_aggregate.json` | one laptop, one 9B model, 14 GPU layers, five pairs; cause not isolated |
+| Generation speed is unchanged by the rebuild | DESCRIPTIVE | `examples/batch_f_aggregate.json` | medians 9.64 and 9.65 tokens/s; no equivalence test |
+| The rebuild stays within the KLD limits | NOT_SUPPORTED | `examples/batch_f_aggregate.json` | tests sameness, not quality; measured with 11 GPU layers |
+| The rebuild replaces the official build | NOT_ADOPTED | `examples/batch_f_aggregate.json` | rule fixed before the run; needed both speed and KLD; accuracy not tested |
