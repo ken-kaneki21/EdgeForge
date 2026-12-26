@@ -83,3 +83,12 @@
 | The derived budget beats no thinking | NOT_SUPPORTED | `examples/batch_g_aggregate.json` | lower on all four setups; the interval is below zero on R1 and R2 |
 | The derived budget beats the fixed one at 90 s alone | DESCRIPTIVE | `examples/batch_g_aggregate.json` | clear gain only on R3; not part of the rule |
 | Speed stays within 5% of the calibrated speed during the scored runs | NOT_SUPPORTED | `examples/batch_g_aggregate.json` | R1 ran 7.5% below; cause unknown |
+
+## Batch H — H-001
+
+| Claim | Status | Evidence | Limitation |
+|---|---|---|---|
+| Thinking again on doubtful answers gives more correct answers per minute than never thinking | NOT_SUPPORTED | `examples/batch_h_aggregate.json` | stopped on development questions; even a perfect check was lower; one 96-token budget |
+| The best check separates right from wrong answers with an AUROC of at least 0.65 | DESCRIPTIVE | `examples/batch_h_aggregate.json` | 0.897, but 0.766 on readable answers only; development questions, not the holdout |
+| Always thinking gives more correct answers per minute than never thinking | DESCRIPTIVE | `examples/batch_h_aggregate.json` | it gave fewer: 1.20 against 1.79 |
+| Drafts run together match the same request run alone | NOT_SUPPORTED | `examples/batch_h_aggregate.json` | 27 of 100 texts identical; 7 of 100 changed between right and wrong |

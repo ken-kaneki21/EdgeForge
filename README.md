@@ -13,6 +13,7 @@ Testbed: Ryzen 5 5600H, 16 GiB DDR4-3200, GTX 1650 (4 GiB), Windows 11, llama.cp
 - **Token-probability shifts and accuracy gave different signals.** Quantizing part of the attention cache, or turning flash attention off, measurably shifted the 9B's token probabilities. A paired test on 200 questions found no statistically significant accuracy change, but it was too small to rule out losses of up to 3.6 points.
 - **A rebuilt GPU library read prompts 2.25× as fast, and was not adopted.** On this GTX 1650, compiling llama.cpp to use its older Pascal GPU code raised prompt speed from 67.4 to 151.7 tokens/s and left generation speed unchanged. It also moved the model's token probabilities past the limits fixed before the run, so EdgeForge keeps the official build. Its accuracy has not been tested.
 - **A thinking budget worked out from speed beat a fixed one on slower setups, but not thinking at all scored at least as high.** With limits of 30 s and 90 s, the derived budget gave 6.5 to 11 points more correct answers in time than a fixed budget on three slower setups. Most of that gain came from switching thinking off at 30 s. Averaged over both limits, no thinking scored 1 to 4 points above the derived budget on all four setups.
+- **Thinking again after a doubtful answer cost more time than it was worth.** On 200 development questions, the 9B gave 1.79 correct answers per minute when it never thought. Even a perfect check, which sends only the wrong answers back for thinking, gave 1.47. It raised the number of correct answers from 174 to 180 but took 25% longer.
 - **Measurement traps were caught and corrected.**
   - A 128-token generation cap made ARC accuracy look like 22% instead of 90%.
   - Strict JSON parsing marked 36 correct 4B answers wrong on one workload. That is an output-format compliance issue, not a capability gap.
@@ -218,6 +219,47 @@ Notes and limitations:
 - One run was stopped from the keyboard during a calibration, before any scored question, and started again.
 - Claude, an AI model, wrote the experiment code and later recomputed the results from the saved answers with separate code. Neither the review before the run nor this check was independent.
 - One laptop, one modified 9B model, one seed and 100 questions, the same on every setup. The final holdout was not used.
+
+### Batch H: is it worth thinking again when an answer looks doubtful?
+
+The idea: answer quickly without thinking, check the answer, and think only if the check doubts it. Batch H asked whether this gives more correct answers per minute than never thinking, on 100 GSM8K and 100 ARC-Challenge development questions. The 9B ran with 14 GPU layers and a thinking budget of 96 tokens.
+
+Two rules were fixed before the run. NOT SUPPORTED if the best check separates right from wrong answers with an AUROC below 0.65, or if a **perfect check**, which thinks again on every wrong answer and no right one, gives no more correct answers per minute than never thinking.
+
+| Policy | Correct of 200 | Minutes | Correct per minute |
+|---|---:|---:|---:|
+| Never think | 174 | 97.4 | 1.79 |
+| Perfect check (not possible in practice) | 180 | 122.1 | 1.47 |
+| Always think | 167 | 138.9 | 1.20 |
+| Check: token probability of the final answer | 177 | 113.1 | 1.56 |
+| Check: two drafts must agree | 174 | 134.4 | 1.30 |
+| Check: both | 174 | 134.4 | 1.30 |
+| Random questions, as often as the two-draft check | 173.4 | 109.1 | 1.59 |
+
+**Outcome: NOT SUPPORTED, stopped on the development questions.** The perfect check was 0.31 correct answers per minute below never thinking (95% CI 0.23 to 0.38 below). Thinking again took 57 s on average and fixed 6 of the 26 wrong answers. Even if it had fixed all 26, the rate would have been 1.64.
+
+**How well each check separated right from wrong answers**
+
+| Check | AUROC (95% CI) | Readable answers only |
+|---|---:|---:|
+| Token probability | 0.877 (0.784–0.949) | 0.710 |
+| Two drafts | 0.897 (0.819–0.962) | 0.766 |
+| Both | 0.877 (0.766–0.964) | 0.716 |
+
+AUROC is the chance that a right answer gets a higher score than a wrong one; 0.5 is guessing. All three passed the 0.65 limit, but much of that came from answers with no readable final value, which are easy to spot.
+
+Notes and limitations:
+
+- The original plan was to test this on the final holdout. After Batch G's timings suggested that even a perfect check would lose, the plan was changed, before this run, to try the development questions first. The final holdout was not opened.
+- Development questions are weaker evidence than the holdout. The stop rule is strong evidence but not a proof, because a perfect check does not know which answers thinking will fix. A check that did know would have thought again once and gained less than 0.1%.
+- The thresholds were chosen and measured on the same questions, so the rates for the checks are too optimistic. Every chosen threshold was "never think again" for readable answers, so those rows show only what rethinking unreadable answers costs.
+- The readable-only column was added after seeing the results. It rests on 10 or 11 wrong answers.
+- The two-draft check is adapted from [DART](https://arxiv.org/abs/2606.23181), with a first draft at temperature 0. It ran on GSM8K only. On ARC, every check uses the token probability.
+- Two drafts running together changed the answers. With the same settings, the first draft matched the answer given alone word for word on 27 of 100 GSM8K questions, and 7 of 100 changed between right and wrong.
+- 13 of the 26 wrong quick answers hit the 512-token limit. Thinking all the time scored lower than never thinking here, with one short budget of 96 tokens. Other budgets were not tested.
+- Two of the four predictions were right: the outcome and the never-think rate. The perfect check lost more than predicted, and the best AUROC was higher than predicted.
+- ChatGPT wrote most of the experiment code and reviewed it before the run. Claude, another AI model, wrote the plan, the stop rule, the predictions and some helper code, and later recomputed the results from the saved answers with separate code. Neither review was independent.
+- One laptop, one modified 9B model, one seed and one run.
 
 ## Interpretation
 
