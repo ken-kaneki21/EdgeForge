@@ -74,3 +74,12 @@
 | Generation speed is unchanged by the rebuild | DESCRIPTIVE | `examples/batch_f_aggregate.json` | medians 9.64 and 9.65 tokens/s; no equivalence test |
 | The rebuild stays within the KLD limits | NOT_SUPPORTED | `examples/batch_f_aggregate.json` | tests sameness, not quality; measured with 11 GPU layers |
 | The rebuild replaces the official build | NOT_ADOPTED | `examples/batch_f_aggregate.json` | rule fixed before the run; needed both speed and KLD; accuracy not tested |
+
+## Batch G — G-001
+
+| Claim | Status | Evidence | Limitation |
+|---|---|---|---|
+| A speed-derived thinking budget beats the transferred fixed budget on slower setups, averaged over 30 s and 90 s | SUPPORTED | `examples/batch_g_aggregate.json` | 3 of 3 slower setups; most of the gain is from no thinking at 30 s, which also helped the normal setup |
+| The derived budget beats no thinking | NOT_SUPPORTED | `examples/batch_g_aggregate.json` | lower on all four setups; the interval is below zero on R1 and R2 |
+| The derived budget beats the fixed one at 90 s alone | DESCRIPTIVE | `examples/batch_g_aggregate.json` | clear gain only on R3; not part of the rule |
+| Speed stays within 5% of the calibrated speed during the scored runs | NOT_SUPPORTED | `examples/batch_g_aggregate.json` | R1 ran 7.5% below; cause unknown |

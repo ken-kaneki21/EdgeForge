@@ -12,6 +12,7 @@ Testbed: Ryzen 5 5600H, 16 GiB DDR4-3200, GTX 1650 (4 GiB), Windows 11, llama.cp
 - **Forcing an answer when thinking runs out recovers some failures, unevenly.** Replaying 99 thinking traces cut off at a 1,024-token cap with a forced final answer recovered 36 of them, including 23 of 62 held-out traces (37%, 95% CI 26–50%). Twenty of those 23 came from one of four task families, and three different forcing texts produced identical answer text on 91 of 99 traces and identical correctness outcomes on 98 of 99 traces.
 - **Token-probability shifts and accuracy gave different signals.** Quantizing part of the attention cache, or turning flash attention off, measurably shifted the 9B's token probabilities. A paired test on 200 questions found no statistically significant accuracy change, but it was too small to rule out losses of up to 3.6 points.
 - **A rebuilt GPU library read prompts 2.25× as fast, and was not adopted.** On this GTX 1650, compiling llama.cpp to use its older Pascal GPU code raised prompt speed from 67.4 to 151.7 tokens/s and left generation speed unchanged. It also moved the model's token probabilities past the limits fixed before the run, so EdgeForge keeps the official build. Its accuracy has not been tested.
+- **A thinking budget worked out from speed beat a fixed one on slower setups, but not thinking at all scored at least as high.** With limits of 30 s and 90 s, the derived budget gave 6.5 to 11 points more correct answers in time than a fixed budget on three slower setups. Most of that gain came from switching thinking off at 30 s. Averaged over both limits, no thinking scored 1 to 4 points above the derived budget on all four setups.
 - **Measurement traps were caught and corrected.**
   - A 128-token generation cap made ARC accuracy look like 22% instead of 90%.
   - Strict JSON parsing marked 36 correct 4B answers wrong on one workload. That is an output-format compliance issue, not a capability gap.
@@ -180,6 +181,43 @@ Notes and limitations:
 - Speed was measured with 14 GPU layers and KLD with 11 (4,092 token positions), both on the 9B. The 4B was not tested.
 - The checks before the run were scripted and were not independently reviewed. The results were recomputed from the raw logs afterwards by a separate reviewer, Claude, an AI model.
 - One laptop, five pairs, one modified 9B model. The final holdout was not used.
+
+### Batch G: does a thinking budget worked out from speed beat a fixed one?
+
+A thinking budget limits how many tokens the model may think for before it must answer. A fixed budget chosen on one setup may be too long when the machine is slower. Batch G compared it with a budget derived from measured speed and the time limit, on 100 GSM8K questions with limits of 30 s and 90 s.
+
+The fixed budgets, 64 tokens at 30 s and 256 at 90 s, were the best of 64, 128, 256 and 512 on separate development questions at the normal setup. The rule was fixed before the run: SUPPORTED if, on at least two of the three slower setups, derived gains at least 3 points over fixed and the whole 95% interval is above zero.
+
+**Correct answers in time, out of 100**
+
+| Setup | 30 s: fixed | 30 s: derived (0 tokens, no thinking) | 90 s: fixed | 90 s: derived | 90 s: no thinking |
+|---|---:|---:|---:|---:|---:|
+| R0, normal: 14 GPU layers, 6 threads | 31 | 44 | 89 | 86 (369 tokens) | 88 |
+| R1: 8 GPU layers, 6 threads | 14 | 32 | 86 | 81 (295 tokens) | 89 |
+| R2: 8 GPU layers, 4 threads | 18 | 35 | 81 | 83 (291 tokens) | 89 |
+| R3: no GPU layers, 4 threads | 8 | 20 | 73 | 83 (163 tokens) | 88 |
+
+**Difference in points, averaged over both limits (95% CI)**
+
+| Setup | Derived minus fixed | Rule | Derived minus no thinking |
+|---|---:|---|---:|
+| R0 | +5.0 (−0.5 to +10.5) | Base setup | −1.0 (−4.0 to +1.5) |
+| R1 | +6.5 (+1.0 to +12.0) | Pass | −4.0 (−7.5 to −1.0) |
+| R2 | +9.5 (+4.0 to +15.0) | Pass | −3.0 (−6.0 to −0.5) |
+| R3 | +11.0 (+5.5 to +16.5) | Pass | −2.5 (−5.5 to +0.5) |
+
+**Outcome: SUPPORTED, on 3 of 3 slower setups.** The gain came mostly from not thinking at 30 s. Derived did not beat no thinking on any setup, and on R1 and R2 it was worse.
+
+Notes and limitations:
+
+- At 30 s the derived budget was 0 on every setup, so derived and no thinking are the same answers there. The normal setup gained 13 points at 30 s as well, so that gain is not specific to slower setups.
+- At 90 s, where the derived budget was above 0, only R3 showed a clear gain over fixed: +10 points (CI +3 to +17). R1 changed by −5 (−10 to 0) and R2 by +2 (−3 to +7). At 90 s alone the same rule would not have been met. This breakdown explains the result and was not part of the rule.
+- No thinking was a comparison and was not one of the fixed budgets to choose from. A fixed budget of 0 would have scored higher than derived on average on all four setups.
+- Speed was steady during each 10-minute calibration but not always afterwards. The median speed in the scored run was 7.5% below the calibrated speed on R1 and 4.2% below on R3. The laptop dropped to a slower state for hours at a time, and the cause is unknown. On R1 this made the derived budget too long.
+- The slower setups were only about 10–30% slower than the normal one, and R2 was not slower than R1. Larger slowdowns were not tested.
+- One run was stopped from the keyboard during a calibration, before any scored question, and started again.
+- Claude, an AI model, wrote the experiment code and later recomputed the results from the saved answers with separate code. Neither the review before the run nor this check was independent.
+- One laptop, one modified 9B model, one seed and 100 questions, the same on every setup. The final holdout was not used.
 
 ## Interpretation
 
